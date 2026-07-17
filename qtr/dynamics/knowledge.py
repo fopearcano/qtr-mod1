@@ -52,6 +52,10 @@ def _next_paradigm(civ: CivState):
             continue
         if civ.Phi + 1e-9 < para.requires_phi:
             return None
+        if civ.kardashev() + 1e-9 < para.requires_k:
+            # the next rung needs more energy mastery than the civ commands yet;
+            # it is not skipped, only deferred until energy catches up.
+            return None
         return para
     return None
 

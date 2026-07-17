@@ -21,24 +21,26 @@ from .. import mathx
 from ..state import CivState
 
 
-def effective_ceiling(civ: CivState) -> float:
+def effective_ceiling(civ: CivState, p) -> float:
     """Energy ceiling ``E_max,i`` including harvestable territory.
 
     The paradigm-driven base ``civ.E_max`` (raised by fusion, field immersion,
     aeonic engineering, ...) covers a single system's Dyson-scale budget -- good
     for roughly planetary-to-stellar mastery (K <= 2).  Reaching galactic and
     cosmological energy (K = 3-5) requires *territory*: each controlled star
-    system adds a stellar-scale increment, so a Kardashev-III civilization must
-    actually settle a galaxy (guidelines sections 7, 12; extrapolative layer).
+    system adds ``territory_energy_factor`` stellar-scale increments, so a
+    Kardashev-III civilization must actually settle a galactic sector, and only
+    a galaxy-spanning one nears cosmological energy (guidelines sections 7, 12;
+    extrapolative layer).
     """
     stars = len(civ.nodes)
-    return civ.E_max * (1.0 + float(stars))
+    return civ.E_max * (1.0 + p.energy.territory_energy_factor * float(stars))
 
 
 def drift(civ: CivState, ctx, p) -> dict:
     """Continuous dE/dt (guidelines section 7)."""
     ep = p.energy
-    ceiling = effective_ceiling(civ)
+    ceiling = effective_ceiling(civ, p)
     growth = (ep.g_E
               * mathx.safe_pow(civ.A, ep.mu)
               * civ.E

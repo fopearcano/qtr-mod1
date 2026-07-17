@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qtr"
+version = "0.1.0"
+description = "Deep-Time Civilizational System: a simulation engine for the QTR universe"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "fopearcano" }]
+keywords = ["simulation", "worldbuilding", "deep-time", "civilization", "qtr"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Life",
+    "Topic :: Games/Entertainment :: Simulation",
+]
+# The engine is deliberately pure standard library -- no runtime dependencies,
+# so it runs in any Python 3.10+ environment.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+qtr = "qtr.cli:main"
+
+[project.urls]
+"Reference codex" = "https://github.com/fopearcano/qtr"
+
+[tool.setuptools.packages.find]
+include = ["qtr*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

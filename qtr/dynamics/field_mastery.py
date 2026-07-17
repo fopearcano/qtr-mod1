@@ -41,7 +41,7 @@ def paradigm_cap(civ: CivState) -> float:
     reach = 1.0  # Phi_0-Phi_1 (observation, basic entanglement) are always open
     for para in PARADIGMS:
         if para.name in civ.unlocked:
-            reach = max(reach, para.unlocks_phi + 1.0)
+            reach = max(reach, float(para.unlocks_phi))
     return min(6.0, reach)
 
 

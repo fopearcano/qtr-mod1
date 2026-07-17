@@ -37,6 +37,11 @@ class EnergyParams:
     lambda_E: float = 0.02   # maintenance / dissipation loss
     kappa_0: float = constants.KAPPA_0
     delta_kappa: float = constants.DELTA_KAPPA
+    # Each controlled star system adds this many stellar-scale increments to the
+    # energy ceiling, so an empire spanning several dozen systems reaches
+    # galactic (K~3) energy and only a galaxy-spanning one approaches
+    # cosmological (K~4).
+    territory_energy_factor: float = 200.0
 
 
 @dataclass
@@ -96,15 +101,18 @@ class GovernanceParams:
 
     # Governability Q_ij = exp(-tau_com/T_D - tau_transp/T_M - dC/C0) (sec 15).
     T_D: float = 1.0         # communication-time tolerance (tau_com ~ 0 here)
-    T_M: float = 2.0         # transport-time tolerance (tau_transp > 0)
-    C0: float = 1.0          # complexity-gap tolerance
-    # Institutional stability dG/dt coefficients (guidelines section 16):
-    a_Q: float = 0.30        # mean governability contribution
+    T_M: float = 4.0         # transport-time tolerance (tau_transp > 0)
+    C0: float = 1.5          # complexity-gap tolerance
+    # Institutional stability dG/dt coefficients (guidelines section 16).
+    # Instant nonlocal signalling (axiom 3) makes well-run empires governable at
+    # scale -- centralized in information, distributed in force (section 15) --
+    # so the supporting terms can hold G above collapse for a compact empire.
+    a_Q: float = 0.40        # mean governability contribution
     a_R: float = 0.15        # per-capita resource contribution
-    a_Lambda: float = 0.20   # legitimacy contribution
-    a_C: float = 0.18        # complexity cost
-    a_I: float = 0.22        # inequality cost
-    a_U: float = 0.25        # unrest cost
+    a_Lambda: float = 0.22   # legitimacy contribution
+    a_C: float = 0.12        # complexity cost
+    a_I: float = 0.18        # inequality cost
+    a_U: float = 0.22        # unrest cost
     sigma_G: float = 0.05    # governance diffusion (sigma_G dW_t)
     legitimacy_relax: float = 0.05  # rate legitimacy tracks realized stability
     g_relax: float = 0.15    # rate G relaxes toward its drift target (stiffness)

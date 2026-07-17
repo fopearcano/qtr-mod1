@@ -38,8 +38,12 @@ def drift(civ: CivState, ctx, p) -> dict:
 
 
 def baseline_mortality(age: float, lp) -> float:
-    """Gompertz-Makeham baseline hazard ``mu_0(a)`` (guidelines section 13)."""
-    return lp.makeham + lp.gompertz_a * math.exp(lp.gompertz_b * age)
+    """Gompertz-Makeham baseline hazard ``mu_0(a)`` (guidelines section 13).
+
+    ``safe_exp`` keeps the Gompertz term finite at extreme ages (survival there
+    is already ~0, so saturating the hazard is harmless).
+    """
+    return lp.makeham + lp.gompertz_a * mathx.safe_exp(lp.gompertz_b * age)
 
 
 def mortality(age: float, civ: CivState, class_access: float, p) -> float:

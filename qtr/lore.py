@@ -224,6 +224,7 @@ class Paradigm:
     unlocks_phi: int          # field-mastery level this breakthrough enables
     knowledge_gain: float     # relative Delta A injected on arrival
     ceiling_multiplier: float # how much it raises the paradigm ceiling A_max
+    requires_k: float = -9.0  # energy (Kardashev) mastery needed to reach it
 
 
 # The ladder is climbed in order.  Early paradigms (fusion, machine intelligence,
@@ -231,15 +232,18 @@ class Paradigm:
 # aeonic engineering, chronal manipulation) require having already sailed the
 # levels below them -- so mastery advances coastal -> deep -> aeonic -> chronal
 # as a genuine sequence rather than all at once (guidelines sections 6.2, 8).
+# The two deepest also require energy mastery: you cannot engineer aeons or the
+# chronal substrate on a single planet, so aeonic/chronal mastery is reserved
+# for genuine stellar-to-galactic powers (couples the Phi and K axes at the top).
 PARADIGMS: tuple[Paradigm, ...] = (
-    Paradigm("Fusion", 0, 0, 0.15, 2.2),
+    Paradigm("Fusion", 0, 1, 0.15, 2.2),
     Paradigm("Machine intelligence", 0, 1, 0.20, 3.0),
     Paradigm("Rejuvenation", 0, 1, 0.15, 2.2),
-    Paradigm("Controlled entanglement", 1, 1, 0.25, 3.0),
-    Paradigm("Field immersion", 1, 2, 0.30, 4.0),
-    Paradigm("Topological navigation", 3, 4, 0.35, 6.0),
-    Paradigm("Aeonic engineering", 4, 5, 0.45, 10.0),
-    Paradigm("Chronal manipulation", 5, 6, 0.60, 16.0),
+    Paradigm("Controlled entanglement", 1, 2, 0.25, 3.0),
+    Paradigm("Field immersion", 2, 3, 0.30, 4.0, requires_k=0.5),
+    Paradigm("Topological navigation", 3, 4, 0.35, 6.0, requires_k=1.8),
+    Paradigm("Aeonic engineering", 4, 5, 0.45, 10.0, requires_k=2.6),
+    Paradigm("Chronal manipulation", 5, 6, 0.60, 16.0, requires_k=3.2),
 )
 
 

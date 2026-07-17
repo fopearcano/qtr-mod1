@@ -26,7 +26,7 @@ from dataclasses import dataclass, field
 from . import aeon as aeon_mod
 from . import dynamics
 from .dynamics import (cognition, colonization, collapse, energy, field_mastery,
-                       governance, ideas, knowledge, society)
+                       governance, ideas, knowledge, longevity, society)
 from .field.network import FieldNetwork
 from .field.ocean import FieldOcean
 from .params import Params
@@ -199,7 +199,7 @@ class World:
                 knowledge.drift(civ, self, p),
                 energy.drift(civ, self, p),
                 field_mastery.drift(civ, self, p),
-                longevity_drift(civ, self, p),
+                longevity.drift(civ, self, p),
                 governance.drift(civ, self, p),
                 collapse.drift(civ, self, p),
                 society.drift(civ, self, p),
@@ -246,9 +246,3 @@ class World:
                 for c in self.civs
             ],
         }
-
-
-def longevity_drift(civ: CivState, ctx, p) -> dict:
-    """Adapter so the longevity axis drift joins the combined drift cleanly."""
-    from .dynamics import longevity
-    return longevity.drift(civ, ctx, p)

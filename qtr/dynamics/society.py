@@ -26,7 +26,7 @@ def _complexity_target(civ: CivState, ctx) -> float:
     """Administrative complexity target: rises with territory and energy reach."""
     stars = len(civ.nodes)
     k = max(civ.kardashev(), 0.0)
-    return 0.3 + 0.25 * math.log10(1.0 + stars) + 0.1 * k
+    return 0.3 + 0.18 * math.log10(1.0 + stars) + 0.08 * k
 
 
 def _inequality_target(civ: CivState, p) -> float:

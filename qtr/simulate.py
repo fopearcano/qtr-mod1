@@ -34,7 +34,7 @@ class Trajectory:
 
 
 _RECORDED_AXES = ("A", "E", "K", "Phi", "phi_level", "G", "I", "L", "N",
-                  "stars", "aeon")
+                  "stars", "aeon", "alive")
 
 
 def run(world: World, *, record: bool = True) -> Trajectory:
@@ -63,6 +63,7 @@ def run(world: World, *, record: bool = True) -> Trajectory:
             s["N"].append(c.N)
             s["stars"].append(len(c.nodes))
             s["aeon"].append(c.aeon)
+            s["alive"].append(1.0 if c.alive else 0.0)
 
     if record:
         _record()
