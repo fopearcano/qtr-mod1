@@ -1,0 +1,47 @@
+"""Narrative and physical constants (guidelines sections 3, 7, 27).
+
+Following design rule 12 and the calibration guidance (section 26), narrative
+constants live here in the open rather than being buried inside equations.
+"""
+
+from __future__ import annotations
+
+import math
+
+# --- Ordinary spacetime (guidelines section 3.1) ----------------------------
+# Speed of light, m/s.  Ordinary matter never locally exceeds this; effective
+# superluminality is purely a field-topology effect (axiom 5).
+SPEED_OF_LIGHT = 299_792_458.0
+
+# --- Kardashev index calibration (guidelines section 7) ---------------------
+# K = (log10(E) - KAPPA_0) / DELTA_KAPPA.  Anchored so that K = 1 corresponds
+# to roughly planetary power (~1e16 W-scale controllable energy budget) and
+# each unit is ~ a decade-and-a-half of energy, giving K = 2 stellar,
+# K = 3 galactic, K = 4 cosmological, K = 5 aeonic.
+KAPPA_0 = 16.0
+DELTA_KAPPA = 6.0
+
+# --- Aeonic cycle (guidelines axiom 8, section 20) --------------------------
+# Accessible aeons form a prime-length cycle U_0 -> ... -> U_{P-1} -> U_0.
+# The default P is prime, as the axiom requires.
+DEFAULT_AEON_CYCLE_PRIME = 13
+
+# --- Deep time (guidelines section 27) --------------------------------------
+# The narrative present sits ~312 million years out: many cycles of expansion,
+# extinction, reinvention, and reconstruction -- not one uninterrupted ascent.
+NARRATIVE_PRESENT_YEARS = 312_000_000
+
+# --- Chronal domain (guidelines section 3.3) --------------------------------
+# The universal causal parameter T_Phi must be non-decreasing along every
+# trajectory (dT_Phi/dlambda > 0); this floor enforces chronal protection so
+# ordinary field navigation never becomes travel into the past (axiom 6).
+CHRONAL_MONOTONE_FLOOR = 0.0
+
+# --- Field-mastery and energy ladders (see qtr.lore) ------------------------
+PHI_MAX_LEVEL = 6   # Phi_0 .. Phi_6 (guidelines section 8)
+K_MAX_LEVEL = 5     # K < 1 .. K ~ 5 (guidelines section 7)
+
+# --- Log-time helper (guidelines section 27) --------------------------------
+def years_to_logtime(years: float) -> float:
+    """Map absolute years to the log10 time axis of guidelines section 27."""
+    return math.log10(max(years, 1.0))
