@@ -251,8 +251,8 @@ class SimParams:
     substeps: int = 1        # Euler-Maruyama sub-steps per dt for stability
     seed: int = 0
     record_every: int = 1    # sampling stride for the trajectory record
-    coupling_refresh: int = 8  # steps between field-distance cache refreshes
-                               # (field weather drifts slowly; see qtr.world)
+    coupling_refresh: int = 20  # steps between field-distance cache refreshes
+                                # (field weather drifts slowly; see qtr.world)
 
 
 @dataclass
