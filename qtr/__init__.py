@@ -25,8 +25,11 @@ __version__ = "0.1.0"
 from . import constants, epistemic, lore, mathx, params, rng, state
 # field ocean
 from . import aeon, field
+# deep-time framework + kernel
+from . import deeptime, kernel
 # dynamics + engine
 from . import dynamics, montecarlo, scenarios, simulate, world
+from .kernel import DeepTimeKernel
 from .params import Params
 from .state import CivState, NodeState
 from .world import World
@@ -35,7 +38,8 @@ __all__ = [
     "__version__",
     # modules
     "constants", "epistemic", "lore", "mathx", "params", "rng", "state",
-    "aeon", "field", "dynamics", "montecarlo", "scenarios", "simulate", "world",
+    "aeon", "field", "deeptime", "kernel",
+    "dynamics", "montecarlo", "scenarios", "simulate", "world",
     # common classes
-    "Params", "CivState", "NodeState", "World",
+    "Params", "CivState", "NodeState", "World", "DeepTimeKernel",
 ]

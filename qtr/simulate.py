@@ -17,6 +17,7 @@ class Trajectory:
     """Recorded output of one simulated history."""
 
     times: list = field(default_factory=list)
+    cosmic_years: list = field(default_factory=list)  # deep-time year at each sample
     # per-civilization series keyed by cid -> {axis -> [values]}
     series: dict = field(default_factory=dict)
     events: list = field(default_factory=list)
@@ -50,6 +51,7 @@ def run(world: World, *, record: bool = True) -> Trajectory:
 
     def _record() -> None:
         traj.times.append(world.t)
+        traj.cosmic_years.append(world.cosmic_year)
         for c in world.civs:
             s = traj.series[c.cid]
             s["A"].append(c.A)

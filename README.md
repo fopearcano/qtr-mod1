@@ -43,6 +43,27 @@ guidelines is bound to the codex's names:
 See [`docs/LORE.md`](docs/LORE.md) for the full mapping and
 [`docs/MODEL.md`](docs/MODEL.md) for every equation → code correspondence.
 
+## The deep-time framework
+
+On top of the guidelines' mathematics sits the *Tempo profondo delle civilta*
+framework ([`docs/DEEPTIME.md`](docs/DEEPTIME.md), `qtr/deeptime/` + `qtr/kernel.py`):
+
+- **A seven-level era ladder** — Terrestrial → Solar → Diaspora → Galactic →
+  Oceanic → Eonic → Chronal — that couples energy mastery `K` and field mastery
+  `Φ` (deep field mastery requires the energy of its era) and pins each era to a
+  logarithmic time anchor from today out to ~500 billion years.
+- **A cosmological substrate** — the ΛCDM timeline (Stelliferous → Degenerate →
+  Black-Hole → Heat-Death), the ultimate-fate models, and Penrose Conformal
+  Cyclic Cosmology (the aeon lifecycle) — that caps energy over deep time and
+  makes migration between conformal aeons worthwhile.
+- **A projected species spectrum** — eight convergent archetypes over five body
+  plans — mapping who is doing the thinking as identity widens from the
+  individual self to universal self-reference.
+
+The kernel classifies every simulated state into its era and redraws the
+era-ladder diagram from the ensemble: the simulated mean ascent laid over the
+reference diagram's anchors.
+
 ---
 
 ## Install / run
@@ -59,11 +80,17 @@ python -m qtr.cli run --preset default --seed 1
 # a Monte-Carlo ensemble → probability curves
 python -m qtr.cli mc --runs 24 --nodes 400 --civs 10
 
-# a self-contained HTML codex report
+# a self-contained HTML report (era-ladder diagram + probabilities)
 python -m qtr.cli report --out qtr_report.html
 
 # field route between two systems (effective-superluminal travel)
 python -m qtr.cli route 0 250
+
+# the deep-time framework
+python -m qtr.cli eras       # the 7-level civilizational era ladder (diagram 1)
+python -m qtr.cli cosmos     # ΛCDM timeline, fates, CCC aeon lifecycle (2,4,5)
+python -m qtr.cli species    # the projected species spectrum (diagram 3)
+python -m qtr.cli deeptime --seed 1   # one history's era progression + alignment
 
 # the Φ / Kardashev / vessel / hazard ladders, and the epistemic manifest
 python -m qtr.cli ladder

@@ -25,6 +25,9 @@ from dataclasses import dataclass, field
 
 from . import aeon as aeon_mod
 from . import dynamics
+from .deeptime import cosmos as cosmos_mod
+from .deeptime import eras as eras_mod
+from .deeptime import species as species_mod
 from .dynamics import (cognition, colonization, collapse, energy, field_mastery,
                        governance, ideas, knowledge, longevity, society)
 from .field.network import FieldNetwork
@@ -61,6 +64,13 @@ class World:
         self.events: list = []
         self._home_dist: dict[int, dict[int, float]] = {}
         self._steps_since_refresh = 0
+        # deep-time cosmological clock: maps model time onto the era-ladder axis
+        # (~today .. ~5e11 yr) and reports the cosmic free-energy ceiling that
+        # bounds energy mastery over deep time (qtr.deeptime.cosmos).
+        self.clock = cosmos_mod.CosmicClock(params.sim.t_max)
+        self.cosmic_year = self.clock.years(0.0)
+        self.cosmic_era = self.clock.era(0.0)
+        self.cosmic_availability = self.clock.availability(0.0)
         # seed each civilization's idea vector and initial population sync
         for civ in self.civs:
             ideas.ensure_ideas(civ, params)
@@ -173,6 +183,11 @@ class World:
         rng = self.rng
         self.t += dt
 
+        # 0. advance the deep-time cosmic clock (qtr.deeptime.cosmos)
+        self.cosmic_year = self.clock.years(self.t)
+        self.cosmic_era = self.clock.era(self.t)
+        self.cosmic_availability = self.clock.availability(self.t)
+
         # 1. field-ocean weather (guidelines section 9)
         self.ocean.step(self.t, dt)
         # 2. colonization spread over the graph (guidelines section 12)
@@ -231,18 +246,34 @@ class World:
     def living(self) -> list:
         return [c for c in self.civs if c.alive]
 
+    def civ_era(self, civ: CivState):
+        """The deep-time civilizational era of ``civ`` (qtr.deeptime.eras)."""
+        return eras_mod.classify(civ.kardashev(), civ.Phi)
+
     def snapshot(self) -> dict:
         """A compact record of the world state at the current time."""
+        civs = []
+        for c in self.civs:
+            k = c.kardashev()
+            era = eras_mod.classify(k, c.Phi)
+            civs.append({
+                "cid": c.cid, "name": c.name, "alive": c.alive,
+                "A": c.A, "E": c.E, "K": k, "Phi": c.Phi,
+                "phi_level": c.phi_level(), "G": c.G, "I": c.I, "N": c.N,
+                "L": c.L, "aeon": c.aeon, "stars": len(c.nodes),
+                "collapses": c.collapses, "breakthroughs": c.breakthroughs,
+                # deep-time framework fields
+                "era_level": era.level, "era_name": era.era_name,
+                "level_scalar": eras_mod.level_scalar(k, c.Phi),
+                "species": species_mod.profile(c).name,
+                "self_reference": species_mod.self_reference_scale(
+                    eras_mod.level_scalar(k, c.Phi)),
+            })
         return {
             "t": self.t,
-            "civs": [
-                {
-                    "cid": c.cid, "name": c.name, "alive": c.alive,
-                    "A": c.A, "E": c.E, "K": c.kardashev(), "Phi": c.Phi,
-                    "phi_level": c.phi_level(), "G": c.G, "I": c.I, "N": c.N,
-                    "L": c.L, "aeon": c.aeon, "stars": len(c.nodes),
-                    "collapses": c.collapses, "breakthroughs": c.breakthroughs,
-                }
-                for c in self.civs
-            ],
+            "cosmic_year": self.cosmic_year,
+            "cosmic_era": self.cosmic_era.name,
+            "cosmic_availability": self.cosmic_availability,
+            "aeon_stage": self.clock.lifecycle_stage(self.t),
+            "civs": civs,
         }

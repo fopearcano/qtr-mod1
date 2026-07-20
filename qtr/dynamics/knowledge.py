@@ -78,7 +78,10 @@ def events(civ: CivState, ctx, p, rng, dt) -> list:
     a_before = civ.A_max
     delta_a = para.knowledge_gain * a_before
     civ.A_max = a_before * para.ceiling_multiplier
-    civ.E_max = civ.E_max * para.ceiling_multiplier  # energy paradigms lift E_max
+    # Deep breakthroughs open new energy *regimes* (fusion -> field extraction ->
+    # galaxy-scale harvesting -> cosmological engineering), lifting E_max so the
+    # Oceanic/Eonic/Chronal eras command the energy the era diagram assigns them.
+    civ.E_max = civ.E_max * para.energy_multiplier
     civ.A += delta_a
     # (Field-mastery ceiling is derived from accumulated knowledge and the
     #  unlocked-paradigm ladder in qtr.dynamics.field_mastery.phi_ceiling.)

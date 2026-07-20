@@ -31,6 +31,17 @@ DEFAULT_AEON_CYCLE_PRIME = 13
 # extinction, reinvention, and reconstruction -- not one uninterrupted ascent.
 NARRATIVE_PRESENT_YEARS = 312_000_000
 
+# The deep-time framework diagram ("Tempo profondo delle civilta") places its
+# narrative present far deeper -- ~50 billion years, at the cusp of the Oceanic
+# and Eonic ages, where human history is fossil mythology.  Both anchors are
+# kept: 312 Myr is the guidelines' §27 present; 50 Gyr is the deep-time diagram.
+DEEP_NARRATIVE_PRESENT_YEARS = 50_000_000_000
+
+# Log-time window of the civilizational era ladder (the x-axis of the deep-time
+# diagram): ~today through ~500 billion years.
+COSMIC_TIME_MIN_YEARS = 1.0e2
+COSMIC_TIME_MAX_YEARS = 5.0e11
+
 # --- Chronal domain (guidelines section 3.3) --------------------------------
 # The universal causal parameter T_Phi must be non-decreasing along every
 # trajectory (dT_Phi/dlambda > 0); this floor enforces chronal protection so

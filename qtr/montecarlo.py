@@ -16,6 +16,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 
 from . import simulate
+from .deeptime import eras
 from .params import Params
 from .scenarios import build_world
 
@@ -43,6 +44,9 @@ class Ensemble:
     p_any_alive: list = field(default_factory=list)
     mean_max_phi: list = field(default_factory=list)
     mean_max_k: list = field(default_factory=list)
+    # deep-time evolution level (1..7) frontier over time (diagram 1)
+    mean_level: list = field(default_factory=list)   # mean deepest era across runs
+    cosmic_years: list = field(default_factory=list) # ens.times mapped to cosmic yr
     # per-run final summaries
     runs: list = field(default_factory=list)
 
@@ -64,6 +68,7 @@ def _run_metrics_over_time(traj: simulate.Trajectory) -> dict:
     n = len(traj.times)
     max_phi = [0 for _ in range(n)]
     max_k = [-9.0 for _ in range(n)]
+    max_level = [1.0 for _ in range(n)]
     empire = [0 for _ in range(n)]
     any_alive = [0 for _ in range(n)]
     for cid, s in traj.series.items():
@@ -78,11 +83,14 @@ def _run_metrics_over_time(traj: simulate.Trajectory) -> dict:
             k = s["K"][i]
             if k > max_k[i]:
                 max_k[i] = k
+            lvl = eras.level_scalar(k, s["Phi"][i])
+            if lvl > max_level[i]:
+                max_level[i] = lvl
             if (k >= _EMPIRE_MIN_K and s["stars"][i] >= _EMPIRE_MIN_STARS
                     and s["G"][i] >= _EMPIRE_MIN_G):
                 empire[i] = 1
-    return {"max_phi": max_phi, "max_k": max_k, "empire": empire,
-            "any_alive": any_alive}
+    return {"max_phi": max_phi, "max_k": max_k, "max_level": max_level,
+            "empire": empire, "any_alive": any_alive}
 
 
 def run_ensemble(params: Params | None = None, *, n_runs: int = 50,
@@ -103,6 +111,7 @@ def run_ensemble(params: Params | None = None, *, n_runs: int = 50,
     sum_alive = None
     sum_maxphi = None
     sum_maxk = None
+    sum_level = None
     runs: list = []
 
     for i in range(n_runs):
@@ -120,6 +129,7 @@ def run_ensemble(params: Params | None = None, *, n_runs: int = 50,
             sum_alive = [0.0] * n
             sum_maxphi = [0.0] * n
             sum_maxk = [0.0] * n
+            sum_level = [0.0] * n
 
         m = _run_metrics_over_time(traj)
         n = len(times)
@@ -141,6 +151,7 @@ def run_ensemble(params: Params | None = None, *, n_runs: int = 50,
             sum_alive[t_idx] += m["any_alive"][t_idx]
             sum_maxphi[t_idx] += m["max_phi"][t_idx]
             sum_maxk[t_idx] += m["max_k"][t_idx]
+            sum_level[t_idx] += m["max_level"][t_idx]
 
         runs.append(_final_summary(traj))
         if progress:
@@ -155,6 +166,11 @@ def run_ensemble(params: Params | None = None, *, n_runs: int = 50,
     ens.p_any_alive = [v * inv for v in sum_alive]
     ens.mean_max_phi = [v * inv for v in sum_maxphi]
     ens.mean_max_k = [v * inv for v in sum_maxk]
+    ens.mean_level = [v * inv for v in sum_level]
+    # map the model-time grid onto the deep-time cosmic axis (diagram 1)
+    from .deeptime.cosmos import CosmicClock
+    clock = CosmicClock(params.sim.t_max)
+    ens.cosmic_years = [clock.years(t) for t in times]
     ens.runs = runs
     return ens
 

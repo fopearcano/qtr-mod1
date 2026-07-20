@@ -172,6 +172,77 @@ def cmd_manifest(args) -> int:
     return 0
 
 
+def cmd_eras(args) -> int:
+    from .deeptime import eras
+    print("The civilizational era ladder (deep-time framework, diagram 1):\n")
+    for e in eras.ERAS:
+        krange = f"{e.k_lo:g}" if e.k_lo == e.k_hi else f"{e.k_lo:g}-{e.k_hi:g}"
+        prange = f"{e.phi_lo}" if e.phi_lo == e.phi_hi else f"{e.phi_lo}-{e.phi_hi}"
+        yr = (f"{e.time_years/1e9:g} Gyr" if e.time_years >= 1e9
+              else f"{e.time_years/1e6:g} Myr" if e.time_years >= 1e6
+              else f"{e.time_years:g} yr")
+        print(f"  {e.level}. {e.level_name:<12} {e.era_name}")
+        print(f"       K {krange:<8} Phi {prange:<6} ~{yr}")
+        for a in e.attributes:
+            print(f"         - {a}")
+    print(f"\n  {eras.PRINCIPLE}")
+    return 0
+
+
+def cmd_cosmos(args) -> int:
+    from .deeptime import cosmos
+    print("Cosmological substrate (deep-time framework, diagrams 2, 4, 5):\n")
+    print("LCDM timeline (era | time span | free-energy availability):")
+    for ce in cosmos.COSMIC_ERAS:
+        end = "inf" if ce.t_end_years == float("inf") else f"{ce.t_end_years:.0e}"
+        print(f"  {ce.name:<26} {ce.t_start_years:.0e} - {end:<8} "
+              f"avail={ce.availability:.2f}  {ce.note}")
+    print("\nUltimate-fate models (diagram 4):")
+    for f in cosmos.FATES:
+        print(f"  {f.name:<28} begin={f.beginning}; end={f.end_state}")
+    print("\nPenrose CCC aeon lifecycle (diagram 2):")
+    print("  " + " -> ".join(cosmos.AEON_LIFECYCLE))
+    return 0
+
+
+def cmd_species(args) -> int:
+    from .deeptime import species
+    print("Projected species spectrum (deep-time framework, diagram 3):\n")
+    for s in species.SPECIES:
+        print(f"  [{s.plausibility:<10}] {s.name}")
+        print(f"       {s.body_plan} | {s.environment} | {s.mind_type} minds")
+        print(f"       {s.note}")
+    print("\nFrom ego to cosmic self-reference:")
+    print("  " + " -> ".join(species.SELF_REFERENCE_SCALE))
+    return 0
+
+
+def cmd_deeptime(args) -> int:
+    from .kernel import DeepTimeKernel
+    p = scenarios.preset(args.preset)
+    p = _apply_common(p, args)
+    p.sim.record_every = max(1, int(p.sim.t_max / 24))
+    k = DeepTimeKernel(p, n_nodes=args.nodes, n_civs=args.civs)
+    h = k.run_history(seed=p.sim.seed)
+    era, best = h.final_era()
+    print(f"QTR deep-time history  (seed={p.sim.seed}, nodes={args.nodes}, "
+          f"civs={args.civs})")
+    print(f"\nleading civilization: {best['name']}")
+    print(f"  final era : {era.level}. {era.era_name}")
+    print(f"  K={best['K']:.2f}  Phi={best['Phi']:.2f}  level={best['level_scalar']:.2f}"
+          f"  species={best['species']}")
+    print(f"  self-reference: {best['self_reference']}")
+    print(f"  cosmic era: {h.trajectory.final['cosmic_era']} "
+          f"(~{h.trajectory.final['cosmic_year']:.1e} yr, "
+          f"aeon stage: {h.trajectory.final['aeon_stage']})")
+    print("\nera alignment (era | diagram anchor | simulated | log10 offset):")
+    for name, anchor, sim, off in k.alignment(h):
+        sim_s = f"{sim:.1e}yr" if sim else "  not reached"
+        off_s = f"{off:+.1f} dec" if off is not None else ""
+        print(f"  {name:<34} {anchor:.0e}yr   {sim_s:<14} {off_s}")
+    return 0
+
+
 # --------------------------------------------------------------------------
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
@@ -219,6 +290,20 @@ def build_parser() -> argparse.ArgumentParser:
 
     sp = sub.add_parser("manifest", help="print the epistemic manifest")
     sp.set_defaults(func=cmd_manifest)
+
+    # -- deep-time framework --
+    sp = sub.add_parser("eras", help="print the civilizational era ladder (diagram 1)")
+    sp.set_defaults(func=cmd_eras)
+
+    sp = sub.add_parser("cosmos", help="print the cosmological substrate (diagrams 2,4,5)")
+    sp.set_defaults(func=cmd_cosmos)
+
+    sp = sub.add_parser("species", help="print the projected species spectrum (diagram 3)")
+    sp.set_defaults(func=cmd_species)
+
+    sp = sub.add_parser("deeptime", help="run one history and show its era progression")
+    add_common(sp)
+    sp.set_defaults(func=cmd_deeptime)
 
     return ap
 

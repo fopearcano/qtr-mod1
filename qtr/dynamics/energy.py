@@ -21,26 +21,30 @@ from .. import mathx
 from ..state import CivState
 
 
-def effective_ceiling(civ: CivState, p) -> float:
-    """Energy ceiling ``E_max,i`` including harvestable territory.
+def effective_ceiling(civ: CivState, p, availability: float = 1.0) -> float:
+    """Energy ceiling ``E_max,i`` including territory and the cosmic ceiling.
 
-    The paradigm-driven base ``civ.E_max`` (raised by fusion, field immersion,
-    aeonic engineering, ...) covers a single system's Dyson-scale budget -- good
-    for roughly planetary-to-stellar mastery (K <= 2).  Reaching galactic and
-    cosmological energy (K = 3-5) requires *territory*: each controlled star
-    system adds ``territory_energy_factor`` stellar-scale increments, so a
-    Kardashev-III civilization must actually settle a galactic sector, and only
-    a galaxy-spanning one nears cosmological energy (guidelines sections 7, 12;
-    extrapolative layer).
+    The paradigm-driven base ``civ.E_max`` covers a home system's energy regime.
+    Reaching galactic energy (K~3) requires *territory* -- each controlled star
+    system beyond the capital adds ``territory_energy_factor`` stellar-scale
+    increments -- while the cosmological-engineering regimes (aeonic/chronal
+    paradigms) lift the base itself toward K~4-5 (deep-time era diagram).
+
+    ``availability`` (in ``(0, 1]``) is the cosmic free-energy ceiling of the
+    current cosmological era (Stelliferous ~1, Degenerate/Black-Hole far lower;
+    :mod:`qtr.deeptime.cosmos`): a dying universe caps what any civilization can
+    command, which is what makes migration between conformal aeons worthwhile.
     """
-    stars = len(civ.nodes)
-    return civ.E_max * (1.0 + p.energy.territory_energy_factor * float(stars))
+    extra_stars = max(0, len(civ.nodes) - 1)
+    territory = 1.0 + p.energy.territory_energy_factor * float(extra_stars)
+    return civ.E_max * territory * max(availability, 1e-6)
 
 
 def drift(civ: CivState, ctx, p) -> dict:
     """Continuous dE/dt (guidelines section 7)."""
     ep = p.energy
-    ceiling = effective_ceiling(civ, p)
+    availability = getattr(ctx, "cosmic_availability", 1.0)
+    ceiling = effective_ceiling(civ, p, availability)
     growth = (ep.g_E
               * mathx.safe_pow(civ.A, ep.mu)
               * civ.E

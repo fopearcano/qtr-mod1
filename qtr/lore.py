@@ -220,30 +220,32 @@ FIVE_VALUED_LOGIC: tuple[tuple[str, str], ...] = (
 @dataclass(frozen=True)
 class Paradigm:
     name: str
-    requires_phi: int         # field mastery needed to *reach* this breakthrough
-    unlocks_phi: int          # field-mastery level this breakthrough enables
-    knowledge_gain: float     # relative Delta A injected on arrival
-    ceiling_multiplier: float # how much it raises the paradigm ceiling A_max
-    requires_k: float = -9.0  # energy (Kardashev) mastery needed to reach it
+    requires_phi: int          # field mastery needed to *reach* this breakthrough
+    unlocks_phi: int           # field-mastery level this breakthrough enables
+    knowledge_gain: float      # relative Delta A injected on arrival
+    ceiling_multiplier: float  # how much it raises the knowledge ceiling A_max
+    requires_k: float = -9.0   # energy (Kardashev) mastery needed to reach it
+    energy_multiplier: float = 1.0  # how much it opens a new energy *regime* (E_max)
 
 
-# The ladder is climbed in order.  Early paradigms (fusion, machine intelligence,
-# rejuvenation) demand no field mastery; the deep ones (topological navigation,
-# aeonic engineering, chronal manipulation) require having already sailed the
-# levels below them -- so mastery advances coastal -> deep -> aeonic -> chronal
-# as a genuine sequence rather than all at once (guidelines sections 6.2, 8).
-# The two deepest also require energy mastery: you cannot engineer aeons or the
-# chronal substrate on a single planet, so aeonic/chronal mastery is reserved
-# for genuine stellar-to-galactic powers (couples the Phi and K axes at the top).
+# The ladder is climbed in order, coupling the energy (K) and field (Phi) axes
+# exactly as the deep-time era diagram does: each field-mastery rung requires the
+# energy mastery of its era (``requires_k``), and the deep breakthroughs open new
+# *energy regimes* (``energy_multiplier``) -- fusion (planetary/stellar), field
+# immersion (efficient field extraction), topological navigation (galaxy-scale
+# harvesting), aeonic engineering (cosmological engineering), chronal manipulation.
+# So Oceanic mastery (Phi_4) needs galactic energy (K~3) and Eonic/Chronal
+# (Phi_5-6) need the cosmological-engineering energy regime (K~4-5), reserving the
+# top of the ladder for genuine galactic-to-cosmological powers.
 PARADIGMS: tuple[Paradigm, ...] = (
-    Paradigm("Fusion", 0, 1, 0.15, 2.2),
-    Paradigm("Machine intelligence", 0, 1, 0.20, 3.0),
-    Paradigm("Rejuvenation", 0, 1, 0.15, 2.2),
-    Paradigm("Controlled entanglement", 1, 2, 0.25, 3.0),
-    Paradigm("Field immersion", 2, 3, 0.30, 4.0, requires_k=0.5),
-    Paradigm("Topological navigation", 3, 4, 0.35, 6.0, requires_k=1.8),
-    Paradigm("Aeonic engineering", 4, 5, 0.45, 10.0, requires_k=2.6),
-    Paradigm("Chronal manipulation", 5, 6, 0.60, 16.0, requires_k=3.2),
+    Paradigm("Fusion", 0, 1, 0.15, 2.2, requires_k=-9.0, energy_multiplier=3.0),
+    Paradigm("Machine intelligence", 0, 1, 0.20, 3.0, energy_multiplier=1.0),
+    Paradigm("Rejuvenation", 0, 1, 0.15, 2.2, energy_multiplier=1.0),
+    Paradigm("Controlled entanglement", 1, 2, 0.25, 3.0, requires_k=1.5, energy_multiplier=2.0),
+    Paradigm("Field immersion", 2, 3, 0.30, 4.0, requires_k=2.0, energy_multiplier=10.0),
+    Paradigm("Topological navigation", 3, 4, 0.35, 6.0, requires_k=2.5, energy_multiplier=1.0e3),
+    Paradigm("Aeonic engineering", 4, 5, 0.45, 10.0, requires_k=3.0, energy_multiplier=1.0e8),
+    Paradigm("Chronal manipulation", 5, 6, 0.60, 16.0, requires_k=4.0, energy_multiplier=1.0e5),
 )
 
 
