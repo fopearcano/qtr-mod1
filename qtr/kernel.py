@@ -44,17 +44,24 @@ class DeepTimeHistory:
 
 
 def _leading_level_series(traj: simulate.Trajectory):
-    """Max evolution-level-scalar across civilizations at each recorded time."""
+    """Leading civilization's level, K, and Phi at each recorded time.
+
+    The leader is the living civilization with the deepest evolution level; its
+    K and Phi are captured even when that level is exactly 1.0 (so the diagram
+    never carries the sentinel of a never-updated leader).
+    """
     n = len(traj.times)
     level = [1.0] * n
     lead_k = [-1.0] * n
     lead_phi = [0.0] * n
-    for cid, s in traj.series.items():
-        for i in range(n):
+    for i in range(n):
+        best_lv = None
+        for cid, s in traj.series.items():
             if s["alive"][i] < 0.5:
                 continue
             lv = eras.level_scalar(s["K"][i], s["Phi"][i])
-            if lv > level[i]:
+            if best_lv is None or lv > best_lv:
+                best_lv = lv
                 level[i] = lv
                 lead_k[i] = s["K"][i]
                 lead_phi[i] = s["Phi"][i]

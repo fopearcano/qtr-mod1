@@ -122,21 +122,51 @@ def dominant_mind_type(civ) -> str:
     return max(pools, key=pools.get)
 
 
-def profile(civ, environment: str = "standard worlds") -> Species:
-    """Pick the species archetype that best fits a civilization's mind mix.
+def complexity_from_energy(k: float, availability: float = 1.0) -> float:
+    """The diagram's complexity-vs-energy curve, in ``[0, 1]``.
 
-    Uses the dominant cognition pool (baseline / post / artificial / collective)
-    and, secondarily, the requested environment.  A late, field-deep civilization
-    dominated by collective or artificial minds reads as Bio-Digital Symbionts or
-    Cephaliform/Colonial engineers; an early biological one as Neo-Sapiens or a
-    regressive offshoot.
+    "Energy availability drives complexity" (core rule 2): complexity rises with
+    the Kardashev index and saturates, scaled by the cosmic free-energy ceiling
+    (a dying universe caps attainable complexity).  Traces multicellular colonies
+    -> tool use -> planetary -> galactic -> intergalactic -> cosmological cognition.
     """
+    from ..mathx import clamp, logistic
+    base = logistic(0.9 * (k - 2.0))            # midpoint near stellar (K~2)
+    return clamp(base * (0.3 + 0.7 * clamp(availability, 0.0, 1.0)), 0.0, 1.0)
+
+
+def profile(civ, environment: str = "standard worlds") -> Species:
+    """Pick the species archetype that best fits a civilization (diagram 3).
+
+    Environment (gravity/ocean/solvent) selects the convergent body plan first --
+    "gravity shapes anatomy"; otherwise the dominant cognition pool decides.
+    Artificial-dominant civilizations read as Bio-Digital Symbionts, collective
+    as Colonial minds, post-biological as Neo-Sapiens Federates; a baseline
+    civilization is Neo-Sapiens on a hospitable world but a Regressive offshoot
+    on a harsh or isolated one ("regression and simplification also occur").
+    """
+    env = (environment or "").strip().lower()
+
+    # environment-driven convergent body plans
+    if "ocean" in env:
+        return SPECIES_BY_NAME["Oceanic Cephaliform Engineers"]
+    if "high" in env and "grav" in env:
+        return SPECIES_BY_NAME["High-Gravity Compact Toolmakers"]
+    if "low" in env and "grav" in env:
+        return SPECIES_BY_NAME["Low-Gravity Tall Gliders"]
+    if "ammonia" in env or "cold" in env:
+        return SPECIES_BY_NAME["Ammonia-World Chemotroph Intellects"]
+    if "reef" in env or "forest" in env:
+        return SPECIES_BY_NAME["Colonial Photosynthetic Minds"]
+
+    # otherwise by dominant cognition pool (the post-biological transition)
     mind = dominant_mind_type(civ)
-    candidates = [s for s in SPECIES if s.mind_type == mind]
-    if not candidates:
-        candidates = list(SPECIES)
-    # prefer an environment match when available
-    for s in candidates:
-        if environment.split()[0].lower() in s.environment.lower():
-            return s
-    return candidates[0]
+    if mind == "artificial":
+        return SPECIES_BY_NAME["Bio-Digital Symbionts"]
+    if mind == "collective":
+        return SPECIES_BY_NAME["Colonial Photosynthetic Minds"]
+    if mind == "post":
+        return SPECIES_BY_NAME["Neo-Sapiens Federates"]
+    if "harsh" in env or "isolated" in env:
+        return SPECIES_BY_NAME["Regressive Human Offshoots"]
+    return SPECIES_BY_NAME["Neo-Sapiens Federates"]

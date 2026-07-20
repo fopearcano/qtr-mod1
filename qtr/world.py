@@ -71,6 +71,9 @@ class World:
         self.cosmic_year = self.clock.years(0.0)
         self.cosmic_era = self.clock.era(0.0)
         self.cosmic_availability = self.clock.availability(0.0)
+        # This universe's ultimate fate (diagram 4), drawn from a spawned stream
+        # so it does not disturb the main RNG sequence / reproducibility.
+        self.fate = cosmos_mod.sample_fate(self.rng.spawn(0x7A1E))
         # seed each civilization's idea vector and initial population sync
         for civ in self.civs:
             ideas.ensure_ideas(civ, params)
@@ -209,20 +212,29 @@ class World:
             self._sync_population(civ)
             cognition.update_minds(civ, self, p)
 
-            # -- deterministic drift F dt (guidelines sections 6-8, 13, 16, 17) --
-            drift = dynamics.combine(
-                knowledge.drift(civ, self, p),
-                energy.drift(civ, self, p),
-                field_mastery.drift(civ, self, p),
-                longevity.drift(civ, self, p),
-                governance.drift(civ, self, p),
-                collapse.drift(civ, self, p),
-                society.drift(civ, self, p),
-            )
-            self._apply_drift(civ, drift, dt)
-            # -- diffusion Sigma dW (guidelines section 24) --
-            self._apply_diffusion(civ, dt)
-            civ.clamp_physical()
+            # -- deterministic drift F dt, sub-stepped for stability (sec 24) --
+            # Euler-Maruyama in `substeps` sub-steps so a large dt cannot make a
+            # growth term overshoot (recomputed each sub-step, drifts re-evaluated).
+            nsub = max(1, p.sim.substeps)
+            sub_dt = dt / nsub
+            for _ in range(nsub):
+                drift = dynamics.combine(
+                    knowledge.drift(civ, self, p),
+                    energy.drift(civ, self, p),
+                    field_mastery.drift(civ, self, p),
+                    longevity.drift(civ, self, p),
+                    governance.drift(civ, self, p),
+                    collapse.drift(civ, self, p),
+                    society.drift(civ, self, p),
+                )
+                self._apply_drift(civ, drift, sub_dt)
+                self._apply_diffusion(civ, sub_dt)
+                civ.clamp_physical()
+            # Re-impose the soft field-mastery ceiling: neither drift nor
+            # diffusion may push Phi past what the unlocked-paradigm ladder allows
+            # (clamp_physical only enforces the hard [0, 6] range, so without this
+            # a large step could vault Phi into an era the civ has not earned).
+            civ.Phi = min(civ.Phi, field_mastery.phi_ceiling(civ, p))
 
             # -- jumps dJ_t (guidelines sections 6.2, 8, 12, 17, 20) --
             step_events += knowledge.events(civ, self, p, rng, dt)
@@ -260,7 +272,8 @@ class World:
                 "cid": c.cid, "name": c.name, "alive": c.alive,
                 "A": c.A, "E": c.E, "K": k, "Phi": c.Phi,
                 "phi_level": c.phi_level(), "G": c.G, "I": c.I, "N": c.N,
-                "L": c.L, "aeon": c.aeon, "stars": len(c.nodes),
+                "L": c.L, "aeon": c.aeon, "aeon_count": c.aeon_count,
+                "chain": c.chain, "stars": len(c.nodes),
                 "collapses": c.collapses, "breakthroughs": c.breakthroughs,
                 # deep-time framework fields
                 "era_level": era.level, "era_name": era.era_name,
@@ -272,8 +285,10 @@ class World:
         return {
             "t": self.t,
             "cosmic_year": self.cosmic_year,
+            "cosmic_age": self.clock.cosmic_age(self.t),
             "cosmic_era": self.cosmic_era.name,
             "cosmic_availability": self.cosmic_availability,
             "aeon_stage": self.clock.lifecycle_stage(self.t),
+            "fate": self.fate.name,
             "civs": civs,
         }

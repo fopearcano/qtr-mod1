@@ -67,16 +67,33 @@ def test_fates_include_ccc():
 
 def test_aeon_lifecycle_stage():
     assert cosmos.aeon_lifecycle_stage(1.0e10) == "galaxies and stars"
-    assert cosmos.aeon_lifecycle_stage(1.0e50) in cosmos.AEON_LIFECYCLE
+    # the black-hole-dominated era must be labelled "black holes" (not dilution)
+    assert cosmos.aeon_lifecycle_stage(1.0e50) == "black holes"
+    assert cosmos.aeon_lifecycle_stage(1.0e105) == "extreme dilution / massless future"
 
 
-def test_cosmic_clock_maps_time():
+def test_cosmic_clock_absolute_age():
     clock = cosmos.CosmicClock(t_max=1000.0)
-    y0 = clock.years(0.0)
-    y1 = clock.years(1000.0)
-    assert y0 < y1
-    assert y0 >= 1.0e2 - 1
-    assert y1 <= 5.0e11 + 1
+    # future time starts near "today" on the era-ladder axis ...
+    assert clock.years(0.0) >= 1.0e2 - 1
+    assert clock.years(1000.0) <= 5.0e11 + 1
+    # ... but the absolute cosmic age at t=0 is the present (Stelliferous era),
+    # so the free-energy ceiling is ~1 (not throttled to the early universe)
+    assert clock.era(0.0).name == "Stelliferous Era"
+    assert clock.availability(0.0) > 0.9
+
+
+def test_infinity_taxonomy_and_multiverse():
+    assert len(cosmos.INFINITY_TAXONOMY) == 4
+    assert cosmos.MULTIVERSE.name.startswith("Eternal inflation")
+
+
+def test_sample_fate_reproducible():
+    from qtr.rng import Rng
+    f1 = cosmos.sample_fate(Rng(5))
+    f2 = cosmos.sample_fate(Rng(5))
+    assert f1.name == f2.name
+    assert f1 in cosmos.FATES
 
 
 # -- species (diagram 3) ----------------------------------------------------
@@ -90,9 +107,27 @@ def test_eight_species_with_valid_plausibility():
 def test_species_profile_follows_mind_mix():
     c = CivState()
     c.N_baseline, c.N_artificial = 1e9, 0.0
-    assert species.profile(c).mind_type == "baseline"
+    # a thriving baseline civ on a hospitable world is Neo-Sapiens, not regressive
+    assert species.profile(c).name == "Neo-Sapiens Federates"
+    # a harsh/isolated world produces a regressive offshoot instead
+    assert species.profile(c, "harsh isolated world").name == "Regressive Human Offshoots"
+    # once artificial minds dominate, the civ reads as bio-digital symbionts
     c.N_artificial = 1e12
     assert species.profile(c).mind_type == "artificial"
+
+
+def test_species_profile_empty_environment():
+    c = CivState()
+    c.N_baseline = 1e9
+    # must not raise on an empty environment string
+    assert species.profile(c, "").name == "Neo-Sapiens Federates"
+
+
+def test_complexity_rises_with_energy():
+    assert species.complexity_from_energy(0.5) < species.complexity_from_energy(3.0)
+    # a dying universe (low availability) caps attainable complexity
+    assert (species.complexity_from_energy(3.0, availability=0.1)
+            < species.complexity_from_energy(3.0, availability=1.0))
 
 
 def test_self_reference_widens_with_level():
@@ -127,5 +162,22 @@ def test_snapshot_carries_deeptime_fields():
         assert "era_level" in c and 1 <= c["era_level"] <= 7
         assert "species" in c
         assert "self_reference" in c
+        assert "chain" in c and "aeon_count" in c
     assert "cosmic_era" in traj.final
+    assert "fate" in traj.final
     assert len(traj.cosmic_years) == len(traj.times)
+
+
+def test_phi_never_exceeds_paradigm_ceiling():
+    # the field-mastery soft ceiling must hold after every step (no era-jump bug)
+    from qtr.scenarios import build_world
+    from qtr.dynamics import field_mastery
+    p = Params.default()
+    p.sim.t_max = 600
+    p.sim.record_every = 600
+    world = build_world(p, seed=11, n_nodes=120, n_civs=8)
+    for _ in range(int(p.sim.t_max)):
+        world.step()
+        for c in world.civs:
+            if c.alive:
+                assert c.Phi <= field_mastery.phi_ceiling(c, p) + 1e-6

@@ -228,15 +228,16 @@ class Paradigm:
     energy_multiplier: float = 1.0  # how much it opens a new energy *regime* (E_max)
 
 
-# The ladder is climbed in order, coupling the energy (K) and field (Phi) axes
-# exactly as the deep-time era diagram does: each field-mastery rung requires the
-# energy mastery of its era (``requires_k``), and the deep breakthroughs open new
-# *energy regimes* (``energy_multiplier``) -- fusion (planetary/stellar), field
-# immersion (efficient field extraction), topological navigation (galaxy-scale
-# harvesting), aeonic engineering (cosmological engineering), chronal manipulation.
-# So Oceanic mastery (Phi_4) needs galactic energy (K~3) and Eonic/Chronal
-# (Phi_5-6) need the cosmological-engineering energy regime (K~4-5), reserving the
-# top of the ladder for genuine galactic-to-cosmological powers.
+# The ladder is climbed in order, coupling the energy (K) and field (Phi) axes as
+# the deep-time era diagram does.  Each field-mastery rung requires at least the
+# *lower edge* of its era's energy band (``requires_k``); the full band is reached
+# after the breakthrough opens a new *energy regime* (``energy_multiplier``) --
+# fusion (planetary/stellar), field immersion (efficient field extraction),
+# topological navigation (galaxy-scale harvesting), aeonic engineering
+# (cosmological engineering), chronal manipulation.  So Oceanic mastery (Phi_4)
+# requires galactic-scale energy (K>=2.5, climbing to ~3) and Eonic/Chronal
+# (Phi_5-6) require the cosmological-engineering regime (K>=3-4, climbing to 4-5),
+# reserving the top of the ladder for genuine galactic-to-cosmological powers.
 PARADIGMS: tuple[Paradigm, ...] = (
     Paradigm("Fusion", 0, 1, 0.15, 2.2, requires_k=-9.0, energy_multiplier=3.0),
     Paradigm("Machine intelligence", 0, 1, 0.20, 3.0, energy_multiplier=1.0),

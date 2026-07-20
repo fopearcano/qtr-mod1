@@ -27,7 +27,9 @@ class CivState:
     cid: int = 0
     name: str = "civilization"
     alive: bool = True
-    aeon: int = 0            # index of the current aeon U_k (guidelines sec 20)
+    aeon: int = 0            # index into the prime aeon ring U_k (guidelines sec 20)
+    aeon_count: int = 0      # unbounded count of aeons crossed ("infinitely many")
+    chain: int = 0           # which parallel aeon chain (diagram 2, infinity of infinities)
     age: float = 0.0         # time alive in model time units
 
     # -- canonical state vector x_i (guidelines section 5) -------------------

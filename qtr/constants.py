@@ -38,9 +38,17 @@ NARRATIVE_PRESENT_YEARS = 312_000_000
 DEEP_NARRATIVE_PRESENT_YEARS = 50_000_000_000
 
 # Log-time window of the civilizational era ladder (the x-axis of the deep-time
-# diagram): ~today through ~500 billion years.
+# diagram) measured as time *into the future from today*: ~today (a small floor
+# for the log axis) through ~500 billion years.
 COSMIC_TIME_MIN_YEARS = 1.0e2
 COSMIC_TIME_MAX_YEARS = 5.0e11
+
+# The present age of the universe (~13.8 Gyr).  The era-ladder axis is future
+# time; absolute cosmic age = PRESENT_UNIVERSE_AGE_YEARS + future time, and it is
+# the *absolute* age that selects the cosmological era and its free-energy
+# ceiling (qtr.deeptime.cosmos).  The whole civilizational window therefore sits
+# inside the Stelliferous era, where the ceiling is ~1.
+PRESENT_UNIVERSE_AGE_YEARS = 1.38e10
 
 # --- Chronal domain (guidelines section 3.3) --------------------------------
 # The universal causal parameter T_Phi must be non-decreasing along every

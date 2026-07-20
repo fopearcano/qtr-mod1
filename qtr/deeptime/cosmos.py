@@ -3,20 +3,24 @@
 Three pieces of the deep-time cosmology:
 
 * **The LCDM timeline** (diagram 5): the universe's eras from the Big Bang to
-  heat death -- Early Universe, Stelliferous, Degenerate, Black-Hole, Far-Future.
-  Free-energy availability falls across these eras and sets the *cosmic ceiling*
-  on what civilizations can command over deep time.
+  heat death.  Free-energy availability falls across these eras and sets the
+  *cosmic ceiling* on what civilizations can command over deep time.
 * **The ultimate-fate models** (diagram 4): heat death, big crunch, big bounce,
-  big rip, vacuum decay, and Penrose CCC -- how a universe may end.
+  big rip, vacuum decay, and Penrose CCC -- how a universe may end -- framed by
+  eternal inflation / the multiverse.
 * **Penrose Conformal Cyclic Cosmology** (diagram 2): the aeon lifecycle
   (hot beginning -> stars -> black holes -> dilution -> conformal crossover ->
-  next hot beginning).  The remote future of one aeon is conformally matched to
-  the Big Bang of the next -- the physical grounding of the QTR aeon cycle.
+  next hot beginning), linked aeons vs parallel chains, and the "infinity of
+  infinities".  The remote future of one aeon is conformally matched to the Big
+  Bang of the next -- the physical grounding of the QTR aeon cycle.
 
-Because the civilizational drama of the era ladder plays out within ~5e11 years
-(well inside the Stelliferous era), the cosmic ceiling is near unity for most of
-a run and only bites in extended deep-time runs -- exactly when migration between
-conformal aeons (diagram 2) becomes the way to reset a dying universe's clock.
+The era-ladder axis is time *into the future from today*; absolute cosmic age is
+``PRESENT_UNIVERSE_AGE_YEARS`` plus that future time, and it is the absolute age
+that selects the cosmological era and its free-energy ceiling.  Because the
+civilizational drama plays out within ~5e11 years -- entirely inside the
+Stelliferous era -- the ceiling is ~1 for a normal run and only bites in extended
+deep-time runs, exactly when migration between conformal aeons becomes the way to
+reset a dying universe's clock.
 """
 
 from __future__ import annotations
@@ -24,7 +28,8 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from ..constants import COSMIC_TIME_MAX_YEARS, COSMIC_TIME_MIN_YEARS
+from ..constants import (COSMIC_TIME_MAX_YEARS, COSMIC_TIME_MIN_YEARS,
+                         PRESENT_UNIVERSE_AGE_YEARS)
 
 
 # --------------------------------------------------------------------------
@@ -39,27 +44,33 @@ class CosmicEra:
     note: str
 
 
-# Ordered by time.  Availability is a coarse "how much usable free energy the
-# cosmos offers" factor: abundant while stars form, collapsing afterward.
+# Ordered by absolute cosmic age.  The pre-stelliferous eras of diagram 5
+# (recombination/CMB, dark ages, reionization/first stars) precede the
+# Stelliferous era; star formation ends by the Degenerate Era, after which free
+# energy collapses toward heat death.
 COSMIC_ERAS: tuple[CosmicEra, ...] = (
-    CosmicEra("Early Universe", 0.0, 1.0e8, 0.3,
-              "Big Bang to first stars; structure still forming."),
-    CosmicEra("Stelliferous Era", 1.0e8, 1.0e12, 1.0,
-              "Star formation active; free energy abundant."),
+    CosmicEra("Primordial Universe", 0.0, 3.8e5, 0.0,
+              "Big Bang through recombination; radiation-dominated, no structure."),
+    CosmicEra("Cosmic Dark Ages", 3.8e5, 1.0e8, 0.05,
+              "Neutral hydrogen; dark-matter halos grow; no stars yet."),
+    CosmicEra("Reionization / First Stars", 1.0e8, 1.0e9, 0.6,
+              "First stars ignite and reionize the intergalactic medium."),
+    CosmicEra("Stelliferous Era", 1.0e9, 1.0e12, 1.0,
+              "Star formation active; free energy abundant. (Present ~13.8 Gyr.)"),
     CosmicEra("Late Stelliferous", 1.0e12, 1.0e14, 0.6,
-              "Star formation declining; red dwarfs dominate."),
+              "Star formation declining to its end; red dwarfs dominate."),
     CosmicEra("Degenerate Era", 1.0e14, 1.0e40, 0.12,
-              "Stellar remnants dominate; energy from white dwarfs, "
-              "neutron stars, and slow accretion."),
+              "Star formation has ended; energy from white dwarfs, neutron "
+              "stars, and slow accretion onto remnants."),
     CosmicEra("Black-Hole Era", 1.0e40, 1.0e100, 0.02,
               "Black holes dominate; energy from Hawking radiation and accretion."),
     CosmicEra("Far-Future / Heat Death", 1.0e100, math.inf, 0.0,
-              "Maximum entropy; no organized free energy remains."),
+              "Maximum entropy; the massless future; no organized free energy."),
 )
 
 
 def cosmic_era(t_years: float) -> CosmicEra:
-    """The cosmological era containing cosmic time ``t_years`` (diagram 5)."""
+    """The cosmological era containing *absolute* cosmic age ``t_years``."""
     for era in COSMIC_ERAS:
         if t_years < era.t_end_years:
             return era
@@ -67,23 +78,26 @@ def cosmic_era(t_years: float) -> CosmicEra:
 
 
 def energy_availability(t_years: float) -> float:
-    """Smooth free-energy availability in ``(0, 1]`` at cosmic time ``t_years``.
+    """Free-energy availability in ``[0, 1]`` at *absolute* cosmic age ``t_years``.
 
-    Interpolates log-linearly between era availabilities so the cosmic ceiling on
-    energy mastery declines continuously across deep time rather than in steps.
+    Rises as star formation switches on, plateaus at ~1 through the Stelliferous
+    era (which contains the present and the whole civilizational window), then
+    falls across the Degenerate and Black-Hole eras toward zero at heat death.
+    Interpolated log-linearly between knots so the ceiling changes continuously.
     """
     t = max(t_years, 1.0)
     logt = math.log10(t)
-    # (log10 time, availability) knots at the era midpoints/edges
+    # (log10 absolute-age, availability) knots
     knots = [
-        (2.0, 0.3),    # ~1e2 yr, early
-        (8.0, 0.3),    # 1e8, first stars
-        (10.0, 1.0),   # 1e10, peak stelliferous
-        (12.0, 1.0),   # 1e12
-        (14.0, 0.6),   # 1e14, late stelliferous
-        (40.0, 0.12),  # degenerate
-        (100.0, 0.02), # black-hole
-        (110.0, 0.0),  # heat death
+        (5.58, 0.0),    # recombination (~3.8e5 yr): no stars
+        (8.0, 0.05),    # dark ages
+        (9.0, 0.6),     # first stars / reionization
+        (10.0, 1.0),    # 1e10 yr, peak stelliferous (present is 1.38e10)
+        (12.0, 1.0),    # 1e12
+        (14.0, 0.6),    # late stelliferous, star formation ending
+        (40.0, 0.12),   # degenerate
+        (100.0, 0.02),  # black-hole
+        (110.0, 0.0),   # heat death
     ]
     if logt <= knots[0][0]:
         return knots[0][1]
@@ -126,6 +140,39 @@ FATE_BY_NAME = {f.name: f for f in FATES}
 DEFAULT_FATE = "Heat Death / Big Freeze"
 AEON_FATE = "Penrose CCC"
 
+# Observationally-weighted prior over fates (LCDM heat death most likely; the
+# exotic fates rarer).  Used to sample a universe's fate (diagram 4).
+_FATE_WEIGHTS = {
+    "Heat Death / Big Freeze": 0.45,
+    "Penrose CCC": 0.25,
+    "Big Rip": 0.10,
+    "Big Bounce / Oscillatory": 0.10,
+    "Big Crunch": 0.05,
+    "Vacuum Decay / False Vacuum": 0.05,
+}
+
+
+def sample_fate(rng) -> FateModel:
+    """Sample a universe's ultimate fate from the observational prior (diagram 4)."""
+    names = [f.name for f in FATES]
+    weights = [_FATE_WEIGHTS[n] for n in names]
+    return FATE_BY_NAME[rng.choices(names, weights=weights, k=1)[0]]
+
+
+# Diagram 4's broader framing: the fate models sit inside an eternally
+# inflating multiverse of pocket universes with differing histories.
+@dataclass(frozen=True)
+class Multiverse:
+    name: str
+    note: str
+
+
+MULTIVERSE = Multiverse(
+    "Eternal inflation / multiverse",
+    "Inflation may continue in other regions, producing many pocket universes "
+    "with different histories and, potentially, different constants -- the "
+    "container within which the fate models and aeon chains play out.")
+
 
 # --------------------------------------------------------------------------
 # Penrose Conformal Cyclic Cosmology -- the aeon lifecycle (diagram 2)
@@ -144,16 +191,37 @@ AEON_LIFECYCLE: tuple[str, ...] = (
 
 
 def aeon_lifecycle_stage(t_years: float) -> str:
-    """Map cosmic time within an aeon to its Penrose CCC lifecycle stage."""
+    """Map *absolute* cosmic age to its Penrose CCC lifecycle stage (diagram 2).
+
+    Black holes come to dominate through the Degenerate and Black-Hole eras; the
+    extreme-dilution / massless future is the post-evaporation heat death, after
+    which the conformal crossover matches this aeon to the next hot beginning.
+    """
     era = cosmic_era(t_years)
     return {
-        "Early Universe": "hot beginning",
+        "Primordial Universe": "hot beginning",
+        "Cosmic Dark Ages": "hot beginning",
+        "Reionization / First Stars": "galaxies and stars",
         "Stelliferous Era": "galaxies and stars",
         "Late Stelliferous": "galaxies and stars",
         "Degenerate Era": "black holes",
-        "Black-Hole Era": "extreme dilution / massless future",
-        "Far-Future / Heat Death": "conformal crossover",
+        "Black-Hole Era": "black holes",
+        "Far-Future / Heat Death": "extreme dilution / massless future",
     }[era.name]
+
+
+# The "infinity of infinities" (diagram 2): CCC preserves a universe lifecycle
+# but makes it recurrent, and the framework layers four kinds of infinity on top.
+INFINITY_TAXONOMY: tuple[tuple[str, str], ...] = (
+    ("infinite future within each aeon",
+     "proper time of each aeon is infinite (its conformal description is finite)"),
+    ("infinitely many successive aeons",
+     "one linked chain U... -> U_k -> U_{k+1} -> ... without end"),
+    ("infinitely many parallel chains",
+     "independent CCC-like sequences (chains alpha, beta, gamma, ...)"),
+    ("infinite spatial extent within universes",
+     "each universe may be spatially unbounded"),
+)
 
 
 # --------------------------------------------------------------------------
@@ -162,30 +230,36 @@ def aeon_lifecycle_stage(t_years: float) -> str:
 class CosmicClock:
     """Maps a simulation's model time onto the deep-time cosmic axis.
 
-    Model time ``0..t_max`` is placed log-linearly on the era-ladder window
-    (``COSMIC_TIME_MIN_YEARS`` .. ``COSMIC_TIME_MAX_YEARS``), so a run traces the
-    diagram's x-axis from ~today out to ~500 billion years.  The clock reports the
-    cosmic year, its cosmological era, the free-energy availability there, and the
-    Penrose CCC lifecycle stage.
+    ``years(t)`` is time *into the future from today* -- the era-ladder x-axis,
+    placed log-linearly on the window ``COSMIC_TIME_MIN_YEARS`` ..
+    ``COSMIC_TIME_MAX_YEARS`` (~today .. ~5e11 yr).  ``cosmic_age(t)`` adds the
+    present age of the universe to give the *absolute* age, which selects the
+    cosmological era, its free-energy ceiling, and the CCC lifecycle stage.
     """
 
     def __init__(self, t_max: float,
                  start_years: float = COSMIC_TIME_MIN_YEARS,
-                 end_years: float = COSMIC_TIME_MAX_YEARS) -> None:
+                 end_years: float = COSMIC_TIME_MAX_YEARS,
+                 present_age: float = PRESENT_UNIVERSE_AGE_YEARS) -> None:
         self.t_max = max(t_max, 1e-9)
         self.log0 = math.log10(max(start_years, 1.0))
         self.log1 = math.log10(max(end_years, 10.0))
+        self.present_age = present_age
 
     def years(self, t: float) -> float:
-        """Cosmic year at model time ``t``."""
+        """Future years from today at model time ``t`` (the era-ladder x-axis)."""
         frac = min(max(t / self.t_max, 0.0), 1.0)
         return 10.0 ** (self.log0 + frac * (self.log1 - self.log0))
 
+    def cosmic_age(self, t: float) -> float:
+        """Absolute cosmic age (present + future) at model time ``t``."""
+        return self.present_age + self.years(t)
+
     def era(self, t: float) -> CosmicEra:
-        return cosmic_era(self.years(t))
+        return cosmic_era(self.cosmic_age(t))
 
     def availability(self, t: float) -> float:
-        return energy_availability(self.years(t))
+        return energy_availability(self.cosmic_age(t))
 
     def lifecycle_stage(self, t: float) -> str:
-        return aeon_lifecycle_stage(self.years(t))
+        return aeon_lifecycle_stage(self.cosmic_age(t))

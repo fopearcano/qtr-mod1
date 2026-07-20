@@ -149,9 +149,12 @@ def run_ensemble(params: Params | None = None, *, n_runs: int = 50,
                     sum_k[k][t_idx] += 1.0
             sum_empire[t_idx] += m["empire"][t_idx]
             sum_alive[t_idx] += m["any_alive"][t_idx]
-            sum_maxphi[t_idx] += m["max_phi"][t_idx]
-            sum_maxk[t_idx] += m["max_k"][t_idx]
-            sum_level[t_idx] += m["max_level"][t_idx]
+            # depth means are taken over *living* runs only, so all-dead
+            # timesteps do not drag them down with sentinel values.
+            if m["any_alive"][t_idx]:
+                sum_maxphi[t_idx] += m["max_phi"][t_idx]
+                sum_maxk[t_idx] += m["max_k"][t_idx]
+                sum_level[t_idx] += m["max_level"][t_idx]
 
         runs.append(_final_summary(traj))
         if progress:
@@ -164,9 +167,13 @@ def run_ensemble(params: Params | None = None, *, n_runs: int = 50,
     ens.p_k_ge = {k: [v * inv for v in sum_k[k]] for k in _K_LEVELS}
     ens.p_stable_empire = [v * inv for v in sum_empire]
     ens.p_any_alive = [v * inv for v in sum_alive]
-    ens.mean_max_phi = [v * inv for v in sum_maxphi]
-    ens.mean_max_k = [v * inv for v in sum_maxk]
-    ens.mean_level = [v * inv for v in sum_level]
+
+    def _mean_over_alive(sums):
+        return [(s / a if a > 0 else 0.0) for s, a in zip(sums, sum_alive)]
+
+    ens.mean_max_phi = _mean_over_alive(sum_maxphi)
+    ens.mean_max_k = _mean_over_alive(sum_maxk)
+    ens.mean_level = _mean_over_alive(sum_level)
     # map the model-time grid onto the deep-time cosmic axis (diagram 1)
     from .deeptime.cosmos import CosmicClock
     clock = CosmicClock(params.sim.t_max)

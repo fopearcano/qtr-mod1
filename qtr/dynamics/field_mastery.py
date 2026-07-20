@@ -16,20 +16,9 @@ from __future__ import annotations
 import math
 
 from .. import mathx
+from ..deeptime import eras
 from ..lore import PARADIGMS
 from ..state import CivState
-
-
-def phi_support_from_knowledge(a: float, fp) -> float:
-    """Field-mastery ceiling that accumulated knowledge ``A`` can sustain.
-
-    Each Phi level costs ``phi_decades_per_level`` decades of knowledge, so deep
-    (Phi_3), aeonic (Phi_4-5), and chronal (Phi_6) mastery only become reachable
-    deep in a civilization's knowledge history (guidelines sections 8, 27).
-    """
-    lv = (math.log10(max(a, 1.0)) - math.log10(fp.phi_a_ref)) \
-        / max(fp.phi_decades_per_level, 1e-6)
-    return mathx.clamp(lv, 0.0, 6.0)
 
 
 def paradigm_cap(civ: CivState) -> float:
@@ -68,6 +57,12 @@ def drift(civ: CivState, ctx, p) -> dict:
               * mathx.safe_pow(civ.A, fp.nu)
               * mathx.safe_pow(civ.H, fp.xi)
               * mathx.saturating(civ.Phi, ceiling))
+    # Bidirectional K<->Phi coupling (deep-time diagram 1): damp field-mastery
+    # growth that outruns the mastery its *energy* regime entitles, so the two
+    # axes advance together rather than Phi racing ahead of K.
+    target = eras.era_target_phi(civ.kardashev())
+    if civ.Phi > target:
+        growth *= mathx.clamp(1.0 - (civ.Phi - target), 0.0, 1.0)
     decay = fp.delta_phi * civ.D * civ.Phi
     return {"Phi": growth - decay}
 

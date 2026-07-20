@@ -370,6 +370,24 @@ def _years(y) -> str:
     return f"{y:g} yr"
 
 
+def _fates_infinity_html() -> str:
+    """Diagram-4 fate models and diagram-2 'infinity of infinities'."""
+    rows = []
+    for f in cosmos.FATES:
+        rows.append(f"<tr><td>{_esc(f.name)}</td><td>{_esc(f.beginning)}</td>"
+                    f"<td>{_esc(f.expansion)}</td><td>{_esc(f.end_state)}</td></tr>")
+    table = ("<table><thead><tr><th>fate</th><th>beginning</th>"
+             "<th>expansion</th><th>end state</th></tr></thead><tbody>"
+             + "".join(rows) + "</tbody></table>")
+    inf = "".join(f"<li><b>{_esc(name)}</b> &mdash; {_esc(note)}</li>"
+                  for name, note in cosmos.INFINITY_TAXONOMY)
+    return (f"{table}"
+            f"<p class='dim' style='margin-top:12px'><b>The infinity of "
+            f"infinities</b> (Penrose CCC preserves a universe lifecycle but "
+            f"makes it recurrent):</p><ul class='inf'>{inf}</ul>"
+            f"<p class='dim'>{_esc(cosmos.MULTIVERSE.note)}</p>")
+
+
 def _manifest_html() -> str:
     by_layer: dict = {}
     for tag in epistemic.manifest():
@@ -475,6 +493,9 @@ def build_report(ens: Ensemble, example: Trajectory, params, *,
     .smeta {{ color:{_DIM}; font-size:10.5px; margin-top:6px; }}
     .snote {{ color:{_DIM}; font-size:11px; margin-top:5px; }}
     .selfref {{ color:{_CYAN}; letter-spacing:.04em; }}
+    ul.inf {{ margin:6px 0 0; padding-left:18px; }}
+    ul.inf li {{ color:{_DIM}; font-size:11.5px; margin:3px 0; }}
+    ul.inf li b {{ color:{_INK}; }}
     @media (max-width:680px) {{ .tiles,.manifest,.ctimeline,.species {{ grid-template-columns:1fr; }} }}
     """
 
@@ -532,6 +553,15 @@ def build_report(ens: Ensemble, example: Trajectory, params, *,
                  "mastery over deep time &mdash; which is what makes migration "
                  "between conformal aeons worthwhile.</p>")
     parts.append(f"<div class='panel'>{_cosmic_timeline_html()}</div>")
+
+    parts.append("<h2>Ultimate fates &amp; the infinity of infinities</h2>")
+    parts.append("<p class='dim'>How a universe may end (diagram 4), and the "
+                 "recurrent CCC structure that layers infinite futures, "
+                 "infinitely many aeons, and infinitely many parallel chains "
+                 "(diagram 2). This universe's sampled fate: "
+                 f"<b>{_esc(example.final.get('fate', 'Heat Death / Big Freeze'))}"
+                 "</b>.</p>")
+    parts.append(f"<div class='panel'>{_fates_infinity_html()}</div>")
 
     parts.append("<h2>The projected species spectrum</h2>")
     parts.append("<p class='dim'>Who is doing the thinking (diagram 3): eight "

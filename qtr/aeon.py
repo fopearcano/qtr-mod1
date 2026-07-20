@@ -139,8 +139,9 @@ def attempt_crossing(civ: CivState, ctx, p, rng, dt) -> list:
         })
         return events
 
-    target_aeon = cycle.successor(civ.aeon)
+    from_aeon = civ.aeon
     conversion = None
+    chain_jump = False
     if civ.phi_level() >= ap.min_phi_for_conversion and ap.incompatibility > 0.0:
         verdict = resolve_kappa_verdict(civ, rng)
         conversion = verdict.name
@@ -152,17 +153,30 @@ def attempt_crossing(civ: CivState, ctx, p, rng, dt) -> list:
             civ.A *= retain
             civ.E *= retain
             civ.N *= retain
+            # The Tragic Truth re-encodes the pattern into a *far* lawset: the
+            # survivor emerges in a different parallel aeon chain rather than the
+            # linked successor (diagram 2, linked vs parallel chains).
+            if not verdict.identity_retained >= 1.0:
+                chain_jump = True
 
     if civ.alive:
-        civ.aeon = target_aeon
+        # Cross into the next aeon: the ring index advances, but the count is
+        # unbounded ("infinitely many successive aeons", diagram 2).
+        civ.aeon_count += 1
+        if chain_jump:
+            civ.chain += 1
+        civ.aeon = civ.aeon_count % cycle.P
         civ.gate_crossings += 1
 
     events.append({
         "type": "gate_crossing",
         "civ": civ.cid,
         "p_gate": p_gate,
-        "from_aeon": (target_aeon - 1) % cycle.P,
-        "to_aeon": target_aeon,
+        "from_aeon": from_aeon,
+        "to_aeon": civ.aeon,
+        "aeon_count": civ.aeon_count,
+        "chain": civ.chain,
+        "chain_jump": chain_jump,
         "conversion": conversion,
         "survived": civ.alive,
         "t": ctx.t,

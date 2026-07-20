@@ -56,10 +56,6 @@ class FieldMasteryParams:
     # A civilization needs both knowledge and cognition headroom to climb Phi:
     knowledge_gate: float = 5.0       # A scale required per Phi level
     cognition_gate: float = 2.0       # H scale required per Phi level
-    # The knowledge-support curve (used for diagnostics / secondary pacing):
-    #   phi_support = (log10(A) - log10(phi_a_ref)) / phi_decades_per_level
-    phi_a_ref: float = 3.0            # knowledge at which Phi can first rise
-    phi_decades_per_level: float = 1.6  # knowledge decades per Phi level
 
 
 @dataclass

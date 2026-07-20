@@ -50,17 +50,26 @@ CCC).
   `energy.effective_ceiling` as the **cosmic ceiling** on energy mastery. The
   civilizational drama (≤ ~5×10¹¹ yr) plays out inside the Stelliferous era, so
   the ceiling is ~1 for most of a run and only bites in extended deep-time runs.
-- **`FATES`** — heat death, big crunch, big bounce, big rip, vacuum decay, and
-  Penrose CCC. The baseline is ΛCDM → heat death; **CCC provides the escape**.
-- **`AEON_LIFECYCLE`** — hot beginning → galaxies and stars → black holes →
-  extreme dilution → conformal crossover → next hot beginning. The remote future
-  of one aeon is conformally matched to the Big Bang of the next
-  (`T(U_k) → U_{k+1}`; see `qtr/aeon.py`). Migration between conformal aeons is
-  how a civilization resets a dying universe's clock — the physical grounding of
-  the prime aeon cycle.
+- **`FATES` + `sample_fate`** — heat death, big crunch, big bounce, big rip,
+  vacuum decay, and Penrose CCC. Each `World` samples one from an
+  observationally-weighted prior (ΛCDM → heat death most likely; CCC the escape),
+  surfaced in reports. Framed by **`MULTIVERSE`** — eternal inflation as the
+  container of pocket universes.
+- **`AEON_LIFECYCLE` + `INFINITY_TAXONOMY`** — hot beginning → galaxies and stars
+  → black holes → extreme dilution → conformal crossover → next hot beginning.
+  The remote future of one aeon is conformally matched to the Big Bang of the
+  next (`T(U_k) → U_{k+1}`; see `qtr/aeon.py`). The **infinity of infinities** —
+  infinite future per aeon, infinitely many successive aeons, infinitely many
+  parallel chains, infinite spatial extent — is represented both descriptively
+  (`INFINITY_TAXONOMY`) and mechanically: a civilization carries an unbounded
+  `aeon_count` (aeon = count mod P) and a `chain` index, and a Tragic-Truth
+  Κ-verdict re-encodes it into a *different parallel chain* rather than the linked
+  successor.
 - **`CosmicClock`** — maps model time onto the era-ladder axis
-  (~today … ~5×10¹¹ yr); lives inside `World`, exposing `cosmic_year`,
-  `cosmic_era`, and `cosmic_availability` each step.
+  (future time ~today … ~5×10¹¹ yr) via `years(t)`, and to *absolute* cosmic age
+  (present + future) via `cosmic_age(t)`; it is the absolute age that selects the
+  cosmological era and its free-energy ceiling. Lives inside `World`, exposing
+  `cosmic_year`, `cosmic_era`, `cosmic_availability`, and the sampled `fate`.
 
 ## 3. The projected species spectrum (`qtr/deeptime/species.py`)
 
@@ -96,9 +105,9 @@ plus the cosmological timeline and the species spectrum.
 | Diagram | Encoded in |
 |---|---|
 | 1 · *Tempo profondo delle civilta* (era ladder) | `deeptime/eras.py`, `kernel.py`, report era-ladder chart |
-| 2 · Universe Lifecycles (CCC, infinity of infinities) | `deeptime/cosmos.py` (`AEON_LIFECYCLE`, `FATES`), `aeon.py` |
-| 3 · Billions of Years Ahead (species spectrum) | `deeptime/species.py` |
-| 4 · Major Cosmological Models (fates) | `deeptime/cosmos.py` (`FATES`) |
+| 2 · Universe Lifecycles (CCC, infinity of infinities) | `deeptime/cosmos.py` (`AEON_LIFECYCLE`, `INFINITY_TAXONOMY`), `aeon.py` (unbounded `aeon_count`, parallel `chain`) |
+| 3 · Billions of Years Ahead (species spectrum) | `deeptime/species.py` (`SPECIES`, `complexity_from_energy`) |
+| 4 · Major Cosmological Models (fates) | `deeptime/cosmos.py` (`FATES`, `sample_fate`, `MULTIVERSE`) |
 | 5 · Cosmological Timeline (LCDM eras) | `deeptime/cosmos.py` (`COSMIC_ERAS`, `energy_availability`) |
 
 ## Calibration outcome
