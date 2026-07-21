@@ -47,15 +47,16 @@ PHI_LEVELS: tuple[PhiLevel, ...] = (
     PhiLevel(3, "Deep-field superluminal navigation",
              "The dive (deep OCT rungs)",
              "Abyssal currents; apparent velocity far exceeds c (axiom 5)."),
-    PhiLevel(4, "Topological engineering and aeonic gates",
+    PhiLevel(4, "Large-scale topological engineering (one universe)",
              "Kindled seam-wells / Idrenes Bridge",
-             "Black holes lit into traversable crossings."),
-    PhiLevel(5, "Conversion between universes",
-             "Kappa-crossing / transmutation",
-             "Translation of law-sets across the constitution axis (sec 22)."),
-    PhiLevel(6, "Chronal-domain manipulation",
-             "Becoming-time (P4) manipulation",
-             "Direct access to the causal substrate; true time travel (axiom 6)."),
+             "A black hole lit into a held-open intra-universal gate."),
+    PhiLevel(5, "Cosmological Field integration and universe-scale cognition",
+             "Intergalactic Field integration (the Eonic proto-universal self)",
+             "Universe-scale cognitive networking -- NOT conversion between universes."),
+    PhiLevel(6, "Universal self-reference and possible trans-universal awareness",
+             "Distributed self-modelling of the whole universe",
+             "Recognition, not travel; becoming-time (P4) stays conditional and "
+             "frame-bound -- no universal clock, and no routine time-travel."),
 )
 
 
@@ -123,11 +124,11 @@ VESSEL_CLASSES: tuple[VesselClass, ...] = (
                 min_phi=4, field_speed=1.0e15, tau_entry=0.20, tau_exit=0.20,
                 tau_risk=0.15, failure_prob=0.03, coherent_mass=50.0),
     VesselClass("Aeonic", "Class III - Sovereign", "Penrose Frontier Ship",
-                "Passage between aeons", "Conformal boundary",
+                "Conformal-boundary transit (same universe)", "Conformal boundary",
                 min_phi=5, field_speed=1.0e30, tau_entry=1.0, tau_exit=1.0,
                 tau_risk=0.60, failure_prob=0.12, coherent_mass=200.0),
     VesselClass("Chronal", "Class omega - Formless", "Idrenes Composite",
-                "Theoretical time travel", "Causal substrate",
+                "Asymptotic depth integration (theoretical)", "Causal substrate",
                 min_phi=6, field_speed=1.0e45, tau_entry=5.0, tau_exit=5.0,
                 tau_risk=2.0, failure_prob=0.35, coherent_mass=1000.0),
 )
@@ -178,9 +179,10 @@ HAZARD_BY_NAME = {h.name: h for h in HAZARD_SPINE}
 # --------------------------------------------------------------------------
 # Curvature-limit verdicts  (guidelines section 22, ontological conversion)
 # --------------------------------------------------------------------------
-# What survives a crossing of the curvature limit Kappa -- the contested Kappa5
-# clause.  Each verdict is a possible outcome of an ontological conversion
-# operator  C : S_{U_a} -> S_{U_b}  (guidelines section 22).
+# The curvature limit Kappa is the internal limit of QTR's own description --
+# approached, but never confirmed crossed (single universe; not a route to
+# another universe).  The contested Kappa5 clause holds three competing verdicts
+# for what, if anything, survives a hard conformal crossover of the seam.
 @dataclass(frozen=True)
 class KappaVerdict:
     name: str
@@ -195,7 +197,7 @@ KAPPA_VERDICTS: tuple[KappaVerdict, ...] = (
     KappaVerdict("Tragic Truth", 0.5, True,
                  "Substance cannot cross, but pattern is re-encoded (I_before ~ I_after)."),
     KappaVerdict("Madman's Theorem", 1.0, True,
-                 "A ship holds the fracture open and passes intact."),
+                 "Imagined intact passage -- the only falsifier is a returning witness; none exists."),
 )
 
 
@@ -245,8 +247,8 @@ PARADIGMS: tuple[Paradigm, ...] = (
     Paradigm("Controlled entanglement", 1, 2, 0.25, 3.0, requires_k=1.5, energy_multiplier=2.0),
     Paradigm("Field immersion", 2, 3, 0.30, 4.0, requires_k=2.0, energy_multiplier=10.0),
     Paradigm("Topological navigation", 3, 4, 0.35, 6.0, requires_k=2.5, energy_multiplier=1.0e3),
-    Paradigm("Aeonic engineering", 4, 5, 0.45, 10.0, requires_k=3.0, energy_multiplier=1.0e8),
-    Paradigm("Chronal manipulation", 5, 6, 0.60, 16.0, requires_k=4.0, energy_multiplier=1.0e5),
+    Paradigm("Cosmological Field integration", 4, 5, 0.45, 10.0, requires_k=3.0, energy_multiplier=1.0e8),
+    Paradigm("Universal self-reference", 5, 6, 0.60, 16.0, requires_k=4.0, energy_multiplier=1.0e5),
 )
 
 

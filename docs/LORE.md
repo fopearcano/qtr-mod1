@@ -16,8 +16,8 @@ gives the model authentic names so its output reads as a dispatch from the
 - **ΛL — the logic of the limit.** A five-valued truth algebra
   `{T, T⁻, T•, T⁺, F}` for reasoning at, across, and beyond boundaries. `T•` is
   the self-dual *seam-truth* at the threshold. (`qtr/lore.py::FIVE_VALUED_LOGIC`.)
-- **PIIU / OCT — the Omniverse Cantor Tower.** Infinite universes nested by
-  mutual information; `OCT-Ω` is the fixed point at the top.
+- **PIIU / OCT — the Ontological Cantor Tower.** State-depths of one universe
+  nested by mutual information; `OCT-Ω` is the fixed point at the top.
 - **NAV — navigating the quantum vacuum.** The operational discipline of sailing
   the structured vacuum along two axes: longitudinal (route) and vertical
   (state-depth, the *dive*).
@@ -44,9 +44,9 @@ The guidelines' §8 capabilities, paired with the codex era each names:
 | Φ₁ | Industrial entanglement, nonlocal comms | ER=EPR signalling |
 | Φ₂ | Field propulsion, coastal navigation | Casimir-corridor sailing |
 | Φ₃ | Deep-field superluminal navigation | The dive (deep OCT rungs) |
-| Φ₄ | Topological engineering, aeonic gates | Kindled seam-wells / Idrenes Bridge |
-| Φ₅ | Conversion between universes | Κ-crossing / transmutation |
-| Φ₆ | Chronal-domain manipulation | Becoming-time (P4) manipulation |
+| Φ₄ | Large-scale topological engineering (one universe) | Kindled seam-wells / Idrenes Bridge |
+| Φ₅ | Cosmological Field integration & universe-scale cognition | Intergalactic Field integration |
+| Φ₆ | Universal self-reference & possible trans-universal awareness | Distributed self-modelling (recognition, not travel) |
 
 ## Vessel classes (guidelines §10 ⇄ codex ship classes)
 
@@ -74,7 +74,7 @@ motion dies). `FieldOcean.classify()` maps any `n_Φ` value onto this spine.
 
 ## The curvature limit Κ and its verdicts (guidelines §22)
 
-Crossing the curvature limit Κ (an ontological conversion) is governed by the
+The curvature limit Κ is approached but never confirmed crossed; the coherence of a hard conformal crossover is read off the
 codex's contested **Κ5** clause — three verdicts on what survives:
 
 - **The Absolute Verdict** — nothing survives; annihilation-into-genesis.

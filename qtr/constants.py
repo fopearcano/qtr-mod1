@@ -22,8 +22,9 @@ KAPPA_0 = 16.0
 DELTA_KAPPA = 6.0
 
 # --- Aeonic cycle (guidelines axiom 8, section 20) --------------------------
-# Accessible aeons form a prime-length cycle U_0 -> ... -> U_{P-1} -> U_0.
-# The default P is prime, as the axiom requires.
+# This universe's Penrose-CCC aeon succession forms a prime-length cycle
+# U_0 -> ... -> U_{P-1} -> U_0 -- a recurrent continuation of ONE universe's own
+# lifecycle, not travel between universes.  The default P is prime.
 DEFAULT_AEON_CYCLE_PRIME = 13
 
 # --- Deep time (guidelines section 27) --------------------------------------
@@ -37,11 +38,17 @@ NARRATIVE_PRESENT_YEARS = 312_000_000
 # kept: 312 Myr is the guidelines' §27 present; 50 Gyr is the deep-time diagram.
 DEEP_NARRATIVE_PRESENT_YEARS = 50_000_000_000
 
+# Deep-future cognition milestones (QTR v2): universal self-reference emerges
+# broadly around 1e13 yr; a possible trans-universal *awareness* (recognition,
+# not travel) approaches only near the late-Stelliferous horizon, ~1e14 yr.
+SELF_REFERENCE_YEARS = 1.0e13
+TRANS_UNIVERSAL_YEARS = 1.0e14
+
 # Log-time window of the civilizational era ladder (the x-axis of the deep-time
 # diagram) measured as time *into the future from today*: ~today (a small floor
-# for the log axis) through ~500 billion years.
+# for the log axis) through ~1e14 years (the late-Stelliferous horizon).
 COSMIC_TIME_MIN_YEARS = 1.0e2
-COSMIC_TIME_MAX_YEARS = 5.0e11
+COSMIC_TIME_MAX_YEARS = 1.0e14
 
 # The present age of the universe (~13.8 Gyr).  The era-ladder axis is future
 # time; absolute cosmic age = PRESENT_UNIVERSE_AGE_YEARS + future time, and it is

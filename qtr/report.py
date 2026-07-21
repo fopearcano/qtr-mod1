@@ -102,7 +102,7 @@ def _era_ladder_chart(ens: Ensemble, example: Trajectory,
                       width=820, height=440) -> str:
     """Recreate the *Tempo profondo delle civilta* diagram from simulation.
 
-    X = logarithmic cosmic time (~today .. ~5e11 yr); Y = evolution level 1-7.
+    X = logarithmic cosmic time (~today .. ~1e14 yr); Y = evolution level 1-7.
     The thick curve is the ensemble-mean deepest era over time; amber points are
     the reference diagram's era anchors; the dashed line is the narrative present.
     """
@@ -134,7 +134,7 @@ def _era_ladder_chart(ens: Ensemble, example: Trajectory,
 
     # x ticks (log decades of years)
     xt = [(1e2, "today"), (1e6, "1M"), (1e8, "100M"), (1e9, "1G"),
-          (1e10, "10G"), (1e11, "100G"), (5e11, "500G")]
+          (1e10, "10G"), (1e12, "1T"), (1e13, "10T"), (1e14, "100T")]
     for year, lab in xt:
         x = px(year)
         parts.append(f"<line x1='{x:.1f}' y1='{pad_t}' x2='{x:.1f}' "

@@ -16,9 +16,9 @@ field band `Φ`:
 | 2 | Solar | 1–2 | 1 | ~1 Myr | Solar System industrialized, first Field proofs |
 | 3 | Diaspora | 2 | 2 | ~10–100 Myr | interstellar colonies, instant communication |
 | 4 | Galactic empires | 2.5–3 | 3 | ~1 Gyr | vast system networks, millennial longevity, imperial cycles |
-| 5 | Oceanic | 3 | 3–4 | ~10 Gyr | quantum-current mapping, superluminal navigation, Field ecosystems |
-| 6 | Eonic | 4–5 | 4–5 | ~100 Gyr | intergalactic network, cosmological cognition, migration between aeons |
-| 7 | Chronal | 5+ | 6 | ~500 Gyr | universe-scale consciousness, trans-universal awareness of the Field |
+| 5 | Oceanic | 3 | 3–4 | ~50 Gyr | quantum-current mapping, superluminal navigation, Field ecosystems |
+| 6 | Eonic | 4–5 | 4–5 | ~10 Tyr | intergalactic network, cosmological cognition, conformal crossovers (CCC) |
+| 7 | Chronal | 5+ | 6 | ~100 Tyr | universe-scale consciousness, trans-universal awareness of the Field |
 
 **The K↔Φ coupling is the core of the model.** The two axes stay distinct
 (design rule 2) but advance *together*: deep field mastery is reserved for
@@ -59,12 +59,12 @@ CCC).
   → black holes → extreme dilution → conformal crossover → next hot beginning.
   The remote future of one aeon is conformally matched to the Big Bang of the
   next (`T(U_k) → U_{k+1}`; see `qtr/aeon.py`). The **infinity of infinities** —
-  infinite future per aeon, infinitely many successive aeons, infinitely many
-  parallel chains, infinite spatial extent — is represented both descriptively
-  (`INFINITY_TAXONOMY`) and mechanically: a civilization carries an unbounded
-  `aeon_count` (aeon = count mod P) and a `chain` index, and a Tragic-Truth
-  Κ-verdict re-encodes it into a *different parallel chain* rather than the linked
-  successor.
+  infinite future per aeon, infinitely many successive aeons of one universe,
+  (parallel chains and infinite spatial extent are a POSSIBLE EXTENSION) — is
+  represented descriptively (`INFINITY_TAXONOMY`) and mechanically: a civilization
+  carries an unbounded `aeon_count` (aeon = count mod P). The `chain` index is
+  retained but disabled (single universe); conformal crossovers only occur when
+  the universe's sampled fate is Penrose CCC.
 - **`CosmicClock`** — maps model time onto the era-ladder axis
   (future time ~today … ~5×10¹¹ yr) via `years(t)`, and to *absolute* cosmic age
   (present + future) via `cosmic_age(t)`; it is the absolute age that selects the

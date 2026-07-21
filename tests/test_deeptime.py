@@ -76,7 +76,7 @@ def test_cosmic_clock_absolute_age():
     clock = cosmos.CosmicClock(t_max=1000.0)
     # future time starts near "today" on the era-ladder axis ...
     assert clock.years(0.0) >= 1.0e2 - 1
-    assert clock.years(1000.0) <= 5.0e11 + 1
+    assert clock.years(1000.0) <= 1.0e14 + 1
     # ... but the absolute cosmic age at t=0 is the present (Stelliferous era),
     # so the free-energy ceiling is ~1 (not throttled to the early universe)
     assert clock.era(0.0).name == "Stelliferous Era"
@@ -85,7 +85,10 @@ def test_cosmic_clock_absolute_age():
 
 def test_infinity_taxonomy_and_multiverse():
     assert len(cosmos.INFINITY_TAXONOMY) == 4
-    assert cosmos.MULTIVERSE.name.startswith("Eternal inflation")
+    # QTR v2 (single universe): other universes are an OPEN QUESTION, not a
+    # container; parallel chains are demoted to a POSSIBLE EXTENSION.
+    assert "OPEN QUESTION" in cosmos.MULTIVERSE.name
+    assert any("POSSIBLE EXTENSION" in k for k, _ in cosmos.INFINITY_TAXONOMY)
 
 
 def test_sample_fate_reproducible():

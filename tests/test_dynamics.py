@@ -80,7 +80,7 @@ def test_field_mastery_ladder_cap():
     assert field_mastery.paradigm_cap(c) <= 1.0
     c.unlocked = {"Fusion", "Controlled entanglement", "Field immersion"}
     assert field_mastery.paradigm_cap(c) == 3.0  # Field immersion unlocks Phi_3
-    c.unlocked.add("Chronal manipulation")
+    c.unlocked.add("Universal self-reference")
     assert field_mastery.paradigm_cap(c) == 6.0
 
 

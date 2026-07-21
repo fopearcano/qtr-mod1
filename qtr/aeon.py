@@ -1,19 +1,22 @@
-"""Aeonic transitions, gate crossing, and ontological conversion (sec 20, 22, 23).
+"""Penrose-CCC conformal crossovers (single universe; sec 20, 22, 23).
 
-Accessible aeons form a prime-length cycle (axiom 8, guidelines section 20):
+QTR v2 is single-universe. A conformal crossover is a *recurrent continuation of
+THIS universe's own lifecycle* -- the remote future of one aeon conformally
+matched to the hot beginning of the next -- NOT travel between universes. The
+aeon succession is a prime-length cycle (axiom 8, guidelines section 20):
 
     U = {U_0, U_1, ..., U_{P-1}},  T(U_k) = U_{(k+1) mod P},  T^P(U_0) = U_0.
 
-A civilization with topological-engineering mastery (Phi_4) may attempt a gate
-crossing whose success is (guidelines section 20)
+It is only on the table when the universe's sampled fate is Penrose CCC.
+
+A civilization with topological-engineering mastery (Phi_4) may steer a crossover
+whose success is (guidelines section 20)
 
     P_gate = sigma[a1*Phi + a2*E' + a3*A' - a4*I-script - a5*S-script].
 
-Crossing *into a universe with incompatible laws* additionally requires an
-ontological conversion (Phi_5, guidelines section 22): an operator that
-translates physical representation while preserving identity information
-(I_before ~ I_after).  What survives is decided by the contested curvature-limit
-Kappa5 verdict (Absolute / Tragic / Madman).
+A hard crossover stresses the crossing civilization; how much of its coherence
+survives is read off the contested curvature-limit Kappa5 verdict (Absolute /
+Tragic / Madman) -- competing interpretations, not a route to another universe.
 """
 
 from __future__ import annotations
@@ -96,8 +99,10 @@ def resolve_kappa_verdict(civ: CivState, rng):
     """Sample the curvature-limit verdict for a conversion (guidelines sec 22).
 
     Higher field mastery biases toward the Tragic Truth (pattern re-encoded) and,
-    rarely, the Madman's Theorem (intact passage); low mastery meets the Absolute
-    Verdict (annihilation-into-genesis).  Returns a :class:`~qtr.lore.KappaVerdict`.
+    rarely, the Madman's Theorem (imagined intact passage); low mastery meets the
+    Absolute Verdict (nothing coherent survives). Single universe: reads how much
+    coherence survives the crossover, not a crossing into another universe.
+    Returns a :class:`~qtr.lore.KappaVerdict`.
     """
     edge = max(civ.Phi - 4.0, 0.0)  # how far past aeonic-gate mastery
     w_absolute = max(0.1, 3.0 - edge)
@@ -113,11 +118,16 @@ def resolve_kappa_verdict(civ: CivState, rng):
 def attempt_crossing(civ: CivState, ctx, p, rng, dt) -> list:
     """A civilization may attempt an aeonic gate crossing (guidelines sec 20, 22).
 
-    Requires Phi_4 (aeonic gates).  If the crossing enters an incompatible
-    universe it also invokes an ontological conversion (Phi_5) whose Kappa5
-    verdict decides how much of the civilization's identity survives.
+    Only in a CCC-fate universe, and requires Phi_4. A hard crossover invokes the
+    Kappa5 coherence verdict (from Phi_5) that decides how much of the
+    civilization's coherence survives -- within this one universe.
     """
     ap = p.aeon
+    # Single universe: a conformal crossover is only possible when this
+    # universe's fate is Penrose CCC (the recurrent-continuation scenario).
+    fate = getattr(ctx, "fate", None)
+    if fate is not None and getattr(fate, "name", None) != "Penrose CCC":
+        return []
     if civ.phi_level() < ap.min_phi_for_gate:
         return []
     if not rng.poisson_event(ap.attempt_rate, dt):
@@ -141,11 +151,13 @@ def attempt_crossing(civ: CivState, ctx, p, rng, dt) -> list:
 
     from_aeon = civ.aeon
     conversion = None
-    chain_jump = False
+    chain_jump = False  # parallel chains are a POSSIBLE EXTENSION -- disabled
     if civ.phi_level() >= ap.min_phi_for_conversion and ap.incompatibility > 0.0:
         verdict = resolve_kappa_verdict(civ, rng)
         conversion = verdict.name
-        # Apply the verdict's identity retention to the surviving state.
+        # A hard crossover stresses the civilization; the Kappa5 verdict decides
+        # how much of its coherence survives -- single universe, no conversion
+        # *into* another universe.
         retain = verdict.identity_retained
         if not verdict.survives or retain <= 0.0:
             civ.alive = False
@@ -153,18 +165,11 @@ def attempt_crossing(civ: CivState, ctx, p, rng, dt) -> list:
             civ.A *= retain
             civ.E *= retain
             civ.N *= retain
-            # The Tragic Truth re-encodes the pattern into a *far* lawset: the
-            # survivor emerges in a different parallel aeon chain rather than the
-            # linked successor (diagram 2, linked vs parallel chains).
-            if not verdict.identity_retained >= 1.0:
-                chain_jump = True
 
     if civ.alive:
-        # Cross into the next aeon: the ring index advances, but the count is
-        # unbounded ("infinitely many successive aeons", diagram 2).
+        # Cross into the next aeon of this universe: the ring index advances,
+        # while the count is unbounded ("infinitely many successive aeons").
         civ.aeon_count += 1
-        if chain_jump:
-            civ.chain += 1
         civ.aeon = civ.aeon_count % cycle.P
         civ.gate_crossings += 1
 

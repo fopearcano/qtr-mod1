@@ -65,7 +65,7 @@ class World:
         self._home_dist: dict[int, dict[int, float]] = {}
         self._steps_since_refresh = 0
         # deep-time cosmological clock: maps model time onto the era-ladder axis
-        # (~today .. ~5e11 yr) and reports the cosmic free-energy ceiling that
+        # (~today .. ~1e14 yr) and reports the cosmic free-energy ceiling that
         # bounds energy mastery over deep time (qtr.deeptime.cosmos).
         self.clock = cosmos_mod.CosmicClock(params.sim.t_max)
         self.cosmic_year = self.clock.years(0.0)

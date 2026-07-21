@@ -217,8 +217,8 @@ class AeonParams:
     a5_instab: float = 0.9   # penalty for internal instability S-script
     gate_bias: float = -4.0  # baseline offset (gates are hard to open)
     min_phi_for_gate: int = 4   # Phi_4: topological engineering / aeonic gates
-    min_phi_for_conversion: int = 5  # Phi_5: conversion between universes
-    incompatibility: float = 1.0    # default target-universe incompatibility
+    min_phi_for_conversion: int = 5  # Phi_5: cosmological Field integration (steer a hard crossover)
+    incompatibility: float = 1.0    # conformal-crossover turbulence / coherence hazard
     attempt_rate: float = 0.01   # per-step rate an eligible civ attempts a crossing
 
 

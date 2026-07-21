@@ -1,14 +1,16 @@
 # QTR — Deep-Time Civilizational System
 
 A simulation engine for the **QTR universe** — the deep-time cosmology of the
-[`fopearcano/qtr`](https://github.com/fopearcano/qtr) codex — implementing the
+[`fopearcano/qtr-v2`](https://github.com/fopearcano/qtr-v2) codex — implementing the
 mathematics of the *Deep-Time Civilizational System* guidelines.
 
 It models civilizations evolving over **millions to billions of years**:
 scientific progress, energy growth (Kardashev), longevity, interstellar
 expansion, mastery of a navigable **quantum-field ocean**, effective
-superluminal travel, galactic empires, collapse, and **aeonic transitions**
-across a prime-length cycle of universes.
+superluminal travel, galactic empires, collapse, and **Penrose-CCC
+conformal crossovers** of this one universe's own recurrent lifecycle. QTR v2 is
+**single-universe**: ships dive the depths of the Ontological Cantor Tower and
+cross the Seam 𝔍, but they do not travel to other universes.
 
 The output is **not one inevitable future** but an *ecology of possible
 histories* — probability distributions over deep time.
@@ -23,7 +25,7 @@ histories* — probability distributions over deep time.
 
 The reference repository is a worldbuilding **codex** — QTR ("Quantum Theory of
 Relativity"): a substrate of relational quantum events, the five-valued logic
-ΛL, the Omniverse Cantor Tower, and *NAV*, the discipline of navigating the
+ΛL, the Ontological Cantor Tower, and *NAV*, the discipline of navigating the
 quantum vacuum. Its ships sail a structured vacuum, cross the **Seam 𝔍**, and
 face the curvature limit **Κ**.
 
@@ -51,11 +53,11 @@ framework ([`docs/DEEPTIME.md`](docs/DEEPTIME.md), `qtr/deeptime/` + `qtr/kernel
 - **A seven-level era ladder** — Terrestrial → Solar → Diaspora → Galactic →
   Oceanic → Eonic → Chronal — that couples energy mastery `K` and field mastery
   `Φ` (deep field mastery requires the energy of its era) and pins each era to a
-  logarithmic time anchor from today out to ~500 billion years.
+  logarithmic time anchor from today out to ~10¹⁴ years.
 - **A cosmological substrate** — the ΛCDM timeline (Stelliferous → Degenerate →
   Black-Hole → Heat-Death), the ultimate-fate models, and Penrose Conformal
   Cyclic Cosmology (the aeon lifecycle) — that caps energy over deep time and
-  makes migration between conformal aeons worthwhile.
+  makes conformal crossovers (CCC) — the continuation of this universe's own lifecycle — worthwhile.
 - **A projected species spectrum** — eight convergent archetypes over five body
   plans — mapping who is doing the thinking as identity widens from the
   individual self to universal self-reference.
@@ -202,4 +204,4 @@ pytest
 ## License
 
 MIT. The QTR worldbuilding it draws on is the work of
-[`fopearcano/qtr`](https://github.com/fopearcano/qtr).
+[`fopearcano/qtr-v2`](https://github.com/fopearcano/qtr-v2).

@@ -6,21 +6,21 @@ Three pieces of the deep-time cosmology:
   heat death.  Free-energy availability falls across these eras and sets the
   *cosmic ceiling* on what civilizations can command over deep time.
 * **The ultimate-fate models** (diagram 4): heat death, big crunch, big bounce,
-  big rip, vacuum decay, and Penrose CCC -- how a universe may end -- framed by
-  eternal inflation / the multiverse.
+  big rip, vacuum decay, and Penrose CCC -- competing, stochastic scenarios for
+  how THIS one universe may end (not an already-existing multiverse container).
 * **Penrose Conformal Cyclic Cosmology** (diagram 2): the aeon lifecycle
   (hot beginning -> stars -> black holes -> dilution -> conformal crossover ->
-  next hot beginning), linked aeons vs parallel chains, and the "infinity of
+  next hot beginning); a linked succession of aeons of one universe (parallel
+  chains are a POSSIBLE EXTENSION), and the "infinity of
   infinities".  The remote future of one aeon is conformally matched to the Big
   Bang of the next -- the physical grounding of the QTR aeon cycle.
 
 The era-ladder axis is time *into the future from today*; absolute cosmic age is
 ``PRESENT_UNIVERSE_AGE_YEARS`` plus that future time, and it is the absolute age
 that selects the cosmological era and its free-energy ceiling.  Because the
-civilizational drama plays out within ~5e11 years -- entirely inside the
-Stelliferous era -- the ceiling is ~1 for a normal run and only bites in extended
-deep-time runs, exactly when migration between conformal aeons becomes the way to
-reset a dying universe's clock.
+civilizational drama plays out largely inside the Stelliferous era, the ceiling
+is ~1 for most runs and only bites in the deepest runs -- exactly when conformal
+crossovers (CCC) become the way to continue a dying universe's own lifecycle.
 """
 
 from __future__ import annotations
@@ -159,8 +159,10 @@ def sample_fate(rng) -> FateModel:
     return FATE_BY_NAME[rng.choices(names, weights=weights, k=1)[0]]
 
 
-# Diagram 4's broader framing: the fate models sit inside an eternally
-# inflating multiverse of pocket universes with differing histories.
+# Other universes: an OPEN QUESTION at the horizon of knowledge (QTR v2). They
+# are never a destination, route, map coordinate, or container. Eternal inflation
+# *may* produce other regions, but the fates and aeon crossovers here are
+# scenarios for THIS one universe's lifecycle, not a catalogue of pocket universes.
 @dataclass(frozen=True)
 class Multiverse:
     name: str
@@ -168,10 +170,10 @@ class Multiverse:
 
 
 MULTIVERSE = Multiverse(
-    "Eternal inflation / multiverse",
-    "Inflation may continue in other regions, producing many pocket universes "
-    "with different histories and, potentially, different constants -- the "
-    "container within which the fate models and aeon chains play out.")
+    "Other universes -- an OPEN QUESTION",
+    "Whether eternal inflation produces other regions with different histories is "
+    "an open question at the horizon of knowledge -- never a destination, route, "
+    "or container. The fates and aeon crossovers here are scenarios for THIS universe.")
 
 
 # --------------------------------------------------------------------------
@@ -217,8 +219,9 @@ INFINITY_TAXONOMY: tuple[tuple[str, str], ...] = (
      "proper time of each aeon is infinite (its conformal description is finite)"),
     ("infinitely many successive aeons",
      "one linked chain U... -> U_k -> U_{k+1} -> ... without end"),
-    ("infinitely many parallel chains",
-     "independent CCC-like sequences (chains alpha, beta, gamma, ...)"),
+    ("infinitely many parallel chains -- POSSIBLE EXTENSION",
+     "independent CCC-like sequences (alpha, beta, gamma, ...) are a speculative "
+     "extrapolation, not established QTR physics"),
     ("infinite spatial extent within universes",
      "each universe may be spatially unbounded"),
 )
@@ -232,7 +235,7 @@ class CosmicClock:
 
     ``years(t)`` is time *into the future from today* -- the era-ladder x-axis,
     placed log-linearly on the window ``COSMIC_TIME_MIN_YEARS`` ..
-    ``COSMIC_TIME_MAX_YEARS`` (~today .. ~5e11 yr).  ``cosmic_age(t)`` adds the
+    ``COSMIC_TIME_MAX_YEARS`` (~today .. ~1e14 yr).  ``cosmic_age(t)`` adds the
     present age of the universe to give the *absolute* age, which selects the
     cosmological era, its free-energy ceiling, and the CCC lifecycle stage.
     """
