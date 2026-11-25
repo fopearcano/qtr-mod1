@@ -3,7 +3,7 @@
 Serves the web front-end and a small JSON API on the Python standard library
 only (no numpy, no web framework). Run::
 
-    python -m qtr.server            # then open http://localhost:8000
+    python -m qtr.server            # then open http://localhost:8102
 
 Endpoints
 ---------
@@ -170,7 +170,7 @@ class Handler(BaseHTTPRequestHandler):
         self._bytes(target.read_bytes(), ctype)
 
 
-def serve(host: str = "0.0.0.0", port: int = 8000) -> None:
+def serve(host: str = "0.0.0.0", port: int = 8102) -> None:
     httpd = ThreadingHTTPServer((host, port), Handler)
     shown = "localhost" if host in ("0.0.0.0", "") else host
     print(f"QTR interactive server running at http://{shown}:{port}")
@@ -187,7 +187,7 @@ def main(argv=None) -> None:
     import argparse
     ap = argparse.ArgumentParser(description="QTR interactive web server")
     ap.add_argument("--host", default="0.0.0.0")
-    ap.add_argument("--port", type=int, default=8000)
+    ap.add_argument("--port", type=int, default=8102)
     args = ap.parse_args(argv)
     serve(args.host, args.port)
 
